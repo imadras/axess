@@ -147,7 +147,9 @@ MODELS_JS = r"""(function () {
 
 
 # brand logo files in img/brands/<slug>.png, single colour, shown with a CSS mask; value is display height in px
-BRAND_LOGOS = {'apple': 30, 'samsung': 18, 'oneplus': 22, 'oppo': 22, 'vivo': 24, 'realme': 22, 'poco': 22, 'motorola': 22, 'nothing': 18, 'tecno': 20}
+BRAND_LOGOS = {'samsung': 18, 'oneplus': 22, 'oppo': 22, 'vivo': 24, 'realme': 22, 'poco': 22, 'motorola': 22, 'nothing': 18, 'tecno': 20}
+# tile label when it should differ from the brand name
+BRAND_LABEL = {'apple': 'iPhone'}
 
 
 def finder_block():
@@ -159,7 +161,7 @@ def finder_block():
                     f'<span class="vh">{e(b)}</span>')
             cls = 'btile haslogo'
         else:
-            name, cls = e(b), 'btile'
+            name, cls = e(BRAND_LABEL.get(s, b)), 'btile'
         return f'<button type="button" class="{cls}" data-b="{s}" aria-pressed="false">{name}<small>{len(m)} {T("models", "மாடல்கள்")}</small></button>'
     tiles = ''.join(tile(b, m) for b, m in BRANDS)
     return f'''<section class="sec fx"><div class="wrap">
