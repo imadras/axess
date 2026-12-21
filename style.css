@@ -305,6 +305,9 @@ a{color:inherit}
 .btile:hover{border-color:var(--accent)}
 .btile[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
 .btile[aria-pressed="true"] small{color:#e3edff}
+.btile.haslogo{gap:8px;min-height:72px}
+.blogo{display:block;width:100%;max-width:118px;height:var(--lh,22px);background:currentColor;-webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .mchips{display:flex;flex-wrap:wrap;gap:10px}
 .mchip{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:600 16px var(--font);padding:8px 18px;cursor:pointer}
 .mchip:hover{border-color:var(--accent)}

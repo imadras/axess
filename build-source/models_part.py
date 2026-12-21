@@ -146,10 +146,22 @@ MODELS_JS = r"""(function () {
 """
 
 
+# brand logo files in img/brands/<slug>.png, single colour, shown with a CSS mask; value is display height in px
+BRAND_LOGOS = {'apple': 30, 'samsung': 18, 'oneplus': 22, 'oppo': 22, 'vivo': 24, 'realme': 22, 'poco': 22, 'motorola': 22, 'nothing': 18, 'tecno': 20}
+
+
 def finder_block():
-    tiles = ''.join(
-        f'<button type="button" class="btile" data-b="{slug(b)}" aria-pressed="false">{e(b)}<small>{len(m)} {T("models", "மாடல்கள்")}</small></button>'
-        for b, m in BRANDS)
+    def tile(b, m):
+        s = slug(b)
+        if s in BRAND_LOGOS:
+            h = BRAND_LOGOS[s]
+            name = (f'<span class="blogo" style="--logo:url(/img/brands/{s}.png);--lh:{h}px" aria-hidden="true"></span>'
+                    f'<span class="vh">{e(b)}</span>')
+            cls = 'btile haslogo'
+        else:
+            name, cls = e(b), 'btile'
+        return f'<button type="button" class="{cls}" data-b="{s}" aria-pressed="false">{name}<small>{len(m)} {T("models", "மாடல்கள்")}</small></button>'
+    tiles = ''.join(tile(b, m) for b, m in BRANDS)
     return f'''<section class="sec fx"><div class="wrap">
 
 <ol class="stepbar" id="stepbar"><li class="on"><b>1</b>{T('Brand', 'பிராண்ட்')}</li><li><b>2</b>{T('Model', 'மாடல்')}</li><li><b>3</b>{T('Accessories', 'ஆக்சசரீஸ்')}</li></ol>
