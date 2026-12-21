@@ -7,12 +7,26 @@ def slug(x):
     return re.sub(r'[^a-z0-9]+', '-', x.lower()).strip('-')
 
 
-def mk(names, lightning=()):
-    return [[n, 'Lightning' if n in lightning else 'USB-C'] for n in names]
+def mk(names, lightning=(), pin30=()):
+    return [[n, 'Lightning' if n in lightning else '30-pin' if n in pin30 else 'USB-C'] for n in names]
+
+
+# iPhone list matches the device list on imadras.com/service (Dec 21, 2026), newest first
+IPHONES = ['iPhone Duo', 'iPhone 18 Pro Max', 'iPhone 18 Pro', 'iPhone 17e', 'iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17',
+           'iPhone Air', 'iPhone 16e', 'iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16',
+           'iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15 Plus', 'iPhone 15',
+           'iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14 Plus', 'iPhone 14', 'iPhone SE (3rd Gen)',
+           'iPhone 13 Pro Max', 'iPhone 13 Pro', 'iPhone 13', 'iPhone 13 mini',
+           'iPhone 12 Pro Max', 'iPhone 12 Pro', 'iPhone 12', 'iPhone 12 mini', 'iPhone SE (2nd Gen)',
+           'iPhone 11 Pro', 'iPhone 11 Pro Max', 'iPhone 11', 'iPhone XS', 'iPhone XS Max', 'iPhone XR', 'iPhone X',
+           'iPhone 8', 'iPhone 8 Plus', 'iPhone 7', 'iPhone 7 Plus', 'iPhone SE (1st Gen)', 'iPhone 6S', 'iPhone 6S Plus',
+           'iPhone 6', 'iPhone 6 Plus', 'iPhone 5S', 'iPhone 5c', 'iPhone 5', 'iPhone 4S', 'iPhone 4', 'iPhone 3GS', 'iPhone 3G', 'iPhone']
+IPHONE_PIN30 = ('iPhone 4S', 'iPhone 4', 'iPhone 3GS', 'iPhone 3G', 'iPhone')
+IPHONE_LIGHTNING = tuple(IPHONES[IPHONES.index('iPhone 14 Pro Max'):IPHONES.index('iPhone 4S')])
 
 
 BRANDS = [
-    ('Apple', mk(['iPhone 18 Pro Max', 'iPhone 18 Pro', 'iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17', 'iPhone 16', 'iPhone 15', 'iPhone 14', 'iPhone 13'], ('iPhone 14', 'iPhone 13'))),
+    ('Apple', mk(IPHONES, IPHONE_LIGHTNING, IPHONE_PIN30)),
     ('Samsung', mk(['Galaxy S25 Ultra', 'Galaxy S25', 'Galaxy S24', 'Galaxy A56 5G', 'Galaxy A36 5G', 'Galaxy A35 5G', 'Galaxy A16', 'Galaxy M35'])),
     ('Vivo', mk(['V50', 'T4 5G', 'Y39 5G', 'Y21 5G', 'Y11 5G', 'Y05 4G'])),
     ('OPPO', mk(['Reno 14', 'F29', 'K14X 5G', 'A6 5G', 'A6S 5G', 'A6X 5G', 'A6C 4G'])),
@@ -84,7 +98,7 @@ MODELS_JS = r"""(function () {
   }
   function card(a, label, port) {
     var name = a.n, dd = a.d;
-    if (a.id === 'cable' && port === 'Lightning') { name = 'Lightning cable'; dd = ['Your phone uses a Lightning port. Ask us for a Lightning cable.', 'உங்கள் போனில் Lightning போர்ட் உள்ளது. Lightning கேபிள் பற்றி கேளுங்கள்.']; }
+    if (a.id === 'cable' && port !== 'USB-C') { name = port + ' cable'; dd = ['Your phone uses a ' + port + ' port. Ask us for a ' + port + ' cable.', 'உங்கள் போனில் ' + port + ' போர்ட் உள்ளது. ' + port + ' கேபிள் பற்றி கேளுங்கள்.']; }
     var msg = 'Hi AXESS, I need ' + name + ' for ' + label + '. Please share price and stock.';
     var pic = a.img ? '<div class="pic"><img src="' + BASE + a.img + '" alt="" width="640" height="640" loading="lazy"></div>'
       : '<div class="pic"><svg class="ico" viewBox="0 0 80 80" aria-hidden="true">' + ICON[a.i] + '</svg></div>';
@@ -94,7 +108,7 @@ MODELS_JS = r"""(function () {
   function renderResult() {
     var label = st.b.b + ' ' + st.m[0], port = st.m[1];
     var h = '<div class="top2"><div><h2>' + T('Accessories for ', '') + tx(label) + T('', ' க்கான ஆக்சசரீஸ்') + '</h2>' +
-      '<div class="badges"><span class="badge">' + T('Charging port: ', 'சார்ஜிங் போர்ட்: ') + tx(port) + '</span><span class="badge">' + T('Sample list', 'மாதிரி பட்டியல்') + '</span></div></div>' +
+      '<div class="badges"><span class="badge">' + T('Charging port: ', 'சார்ஜிங் போர்ட்: ') + tx(port) + '</span></div></div>' +
       '<a class="btn wa" href="' + wa('Hi AXESS, I have a ' + label + '. What accessories do you have for it?') + '" target="_blank" rel="noopener">' + WAI + T('Ask about this model', 'இந்த மாடல் பற்றி கேளுங்கள்') + '</a></div>';
     h += '<h3 class="g">' + T('Made for your model', 'உங்கள் மாடலுக்காக') + '</h3><div class="grid">' + FIT.map(function (a) { return card(a, label, port); }).join('') + '</div>';
     h += '<p class="hint">' + T('We confirm the exact fit on WhatsApp.', 'பொருத்தம் சரியாக உள்ளதா என்று வாட்ஸ்அப்பில் உறுதி செய்வோம்.') + '</p>';
