@@ -135,7 +135,7 @@ MODELS_JS = r"""(function () {
       if (toks.every(function (t) { return s.indexOf(t) > -1; })) out.push(mchip(b, m, false, b.b + ' ' + m[0]));
     }); });
     hits.innerHTML = out.length ? '<div class="mchips">' + out.slice(0, 14).join('') + '</div>' :
-      '<div class="nomodel">' + T('Not in our sample list yet. Tell us your model on WhatsApp and we will check.', 'எங்கள் மாதிரி பட்டியலில் இன்னும் இல்லை. உங்கள் மாடலை வாட்ஸ்அப்பில் சொல்லுங்கள், பார்த்துச் சொல்கிறோம்.') +
+      '<div class="nomodel">' + T('Not in our list yet. Tell us your model on WhatsApp and we will check.', 'எங்கள் பட்டியலில் இன்னும் இல்லை. உங்கள் மாடலை வாட்ஸ்அப்பில் சொல்லுங்கள், பார்த்துச் சொல்கிறோம்.') +
       '<div class="cta"><a class="btn wa sm" href="' + wa('Hi AXESS, my phone model is ' + mq.value + '. What accessories do you have?') + '" target="_blank" rel="noopener">' + WAI + T('WhatsApp us your model', 'மாடலை வாட்ஸ்அப்பில் அனுப்புங்கள்') + '</a></div></div>';
     refresh();
   }
@@ -151,7 +151,7 @@ def finder_block():
         f'<button type="button" class="btile" data-b="{slug(b)}" aria-pressed="false">{e(b)}<small>{len(m)} {T("models", "மாடல்கள்")}</small></button>'
         for b, m in BRANDS)
     return f'''<section class="sec fx"><div class="wrap">
-<span class="sample" style="margin-top:0">{T('Mockup with sample models. The full model list and stock will come from your stock report.', 'மாதிரி மாடல்களுடன் வடிவம். முழு மாடல் பட்டியல், ஸ்டாக் உங்கள் ஸ்டாக் அறிக்கையிலிருந்து சேர்க்கப்படும்.')}</span>
+
 <ol class="stepbar" id="stepbar"><li class="on"><b>1</b>{T('Brand', 'பிராண்ட்')}</li><li><b>2</b>{T('Model', 'மாடல்')}</li><li><b>3</b>{T('Accessories', 'ஆக்சசரீஸ்')}</li></ol>
 
 <div class="block"><h2 class="s">{T('Type your model', 'மாடலை டைப் செய்யுங்கள்')}</h2>

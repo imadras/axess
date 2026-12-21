@@ -147,7 +147,7 @@ def pcard(icon, name, d_en, d_ta, msg, img=None, mock=None, extra='', name_ta=No
             f'{btnwa(msg, "Check price and stock", "விலை, ஸ்டாக் பார்க்க")}</div></article>')
 
 
-SAMPLE = lambda: f'<span class="sample">{T("Mockup with sample items. Real products, photos and prices coming soon.", "மாதிரி பொருட்களுடன் வடிவம். உண்மையான பொருட்கள், படங்கள், விலைகள் விரைவில்.")}</span>'
+SAMPLE = lambda: f''
 
 SEO = [
     {
@@ -358,7 +358,7 @@ def build_cases():
                'Four everyday products, brandless, for almost any phone model.', 'நான்கு தினசரி பொருட்கள், பிராண்ட் இல்லாதவை, கிட்டத்தட்ட எந்த போன் மாடலுக்கும்.')
     b += f'''<section class="sec"><div class="wrap"><h2 class="t" id="csH">{T('Pick a style', 'ஸ்டைலைத் தேர்ந்தெடுங்கள்')}</h2>
 <p class="lead">{T('Choose the style, then choose your phone model. We confirm the fit on WhatsApp.', 'ஸ்டைலைத் தேர்ந்தெடுத்து, பிறகு உங்கள் போன் மாடலைத் தேர்ந்தெடுங்கள். பொருத்தத்தை வாட்ஸ்அப்பில் உறுதி செய்வோம்.')}</p>
-<span class="sample">{T('Mockup drawings. We will replace these with photos of the real products.', 'மாதிரி படங்கள். உண்மையான பொருட்களின் புகைப்படங்களால் மாற்றுவோம்.')}</span>
+
 <div class="grid four" style="margin-top:22px">{cards}</div>
 <div class="cta" style="margin-top:28px"><a class="btn fill" href="models.html">{T('Choose your phone model', 'உங்கள் போன் மாடலைத் தேர்ந்தெடுங்கள்')}</a>
 <a class="btn" href="tempered-glass-perambalur.html">{T('About tempered glass', 'டெம்பர்டு கிளாஸ் பற்றி')}</a></div></div></section>
@@ -398,7 +398,7 @@ def build_oem():
                'உங்கள் போன் பிராண்ட் தயாரித்த சார்ஜர், கேபிள், இயர்போன். பிராண்டைத் தேர்ந்தெடுத்து ஸ்டாக் கேளுங்கள்.')
     b += f'''<section class="sec"><div class="wrap"><h2 class="t" id="obH">{T('Choose your brand', 'உங்கள் பிராண்டைத் தேர்ந்தெடுங்கள்')}</h2>
 <p class="lead">{T('OEM means the accessory comes from the phone brand itself. Every OEM accessory comes with the brand warranty and a tax invoice. Stock changes, so we confirm availability and price on WhatsApp.', 'OEM என்றால் ஆக்சசரீஸ் போன் பிராண்டே தயாரித்தது. ஒவ்வொரு OEM ஆக்சசரீஸும் பிராண்ட் வாரண்டி, வரி விலைப்பட்டியலுடன் வரும். ஸ்டாக் மாறும், எனவே இருப்பு, விலையை வாட்ஸ்அப்பில் உறுதி செய்வோம்.')}</p>
-<span class="sample">{T('Sample list. The brands and items will follow your real stock.', 'மாதிரி பட்டியல். பிராண்டுகள், பொருட்கள் உங்கள் உண்மையான ஸ்டாக்கைப் பின்பற்றும்.')}</span>
+
 <div class="bgrid" style="margin-top:22px">{cards}</div>
 <div class="panel" style="margin-top:34px"><h3>{T('Warranty on OEM accessories', 'OEM ஆக்சசரீஸ் வாரண்டி')}</h3><p>{T('OEM accessories carry the brand warranty, usually 6 to 12 months depending on the brand. Claims are handled at the brand service centre, and we guide you. You get a tax invoice with every OEM purchase.', 'OEM ஆக்சசரீஸ்களுக்கு பிராண்ட் வாரண்டி உண்டு, பொதுவாக பிராண்டைப் பொறுத்து 6 முதல் 12 மாதங்கள். க்ளெய்ம் அந்தந்த பிராண்ட் சர்வீஸ் சென்டரில் செய்யப்படும், நாங்கள் வழிகாட்டுவோம். ஒவ்வொரு OEM வாங்குதலுக்கும் வரி விலைப்பட்டியல் கிடைக்கும்.')} <a href="return-policy.html">{T('Read the return policy', 'திருப்பி அளிக்கும் கொள்கையைப் படிக்க')}</a></p></div>
 <div class="panel" style="margin-top:18px"><h3>{T('Looking for a non-OEM option?', 'OEM அல்லாத தேர்வு வேண்டுமா?')}</h3><p>{T('We also have chargers and cables from other makers, and our own ZenX range.', 'பிற தயாரிப்பாளர்களின் சார்ஜர், கேபிள்களும், எங்கள் சொந்த ZenX தொகுப்பும் உண்டு.')}</p>

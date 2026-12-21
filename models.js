@@ -85,7 +85,7 @@
       if (toks.every(function (t) { return s.indexOf(t) > -1; })) out.push(mchip(b, m, false, b.b + ' ' + m[0]));
     }); });
     hits.innerHTML = out.length ? '<div class="mchips">' + out.slice(0, 14).join('') + '</div>' :
-      '<div class="nomodel">' + T('Not in our sample list yet. Tell us your model on WhatsApp and we will check.', 'எங்கள் மாதிரி பட்டியலில் இன்னும் இல்லை. உங்கள் மாடலை வாட்ஸ்அப்பில் சொல்லுங்கள், பார்த்துச் சொல்கிறோம்.') +
+      '<div class="nomodel">' + T('Not in our list yet. Tell us your model on WhatsApp and we will check.', 'எங்கள் பட்டியலில் இன்னும் இல்லை. உங்கள் மாடலை வாட்ஸ்அப்பில் சொல்லுங்கள், பார்த்துச் சொல்கிறோம்.') +
       '<div class="cta"><a class="btn wa sm" href="' + wa('Hi AXESS, my phone model is ' + mq.value + '. What accessories do you have?') + '" target="_blank" rel="noopener">' + WAI + T('WhatsApp us your model', 'மாடலை வாட்ஸ்அப்பில் அனுப்புங்கள்') + '</a></div></div>';
     refresh();
   }

@@ -341,7 +341,7 @@ def slider():
 <div class="wrap"><div class="copy">
 <p class="eyebrow">{T('Two looks', 'இரண்டு தோற்றங்கள்')}</p>
 <h2 class="h1">{T('Graphite and orange,', 'கிராஃபைட் & ஆரஞ்சு,')} <em>{T('the bold ZenX look', 'துணிச்சலான ZenX தோற்றம்')}</em></h2>
-<p class="sub">{T('Cases, glass, chargers and cables from the ZenX range. Sample packs shown.', 'ZenX தொகுப்பிலிருந்து கேஸ், கிளாஸ், சார்ஜர், கேபிள். மாதிரி பேக்குகள் காட்டப்பட்டுள்ளன.')}</p>
+<p class="sub">{T('Cases, glass, chargers and cables from the ZenX range.', 'ZenX தொகுப்பிலிருந்து கேஸ், கிளாஸ், சார்ஜர், கேபிள்.')}</p>
 <div class="cta"><a class="btn fill" href="zenx.html">{T('See the ZenX range', 'ZenX தொகுப்பைப் பாருங்கள்')}</a></div>
 </div><div></div></div></article>'''
     s3 = f'''<article class="slide plain lines" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
@@ -403,7 +403,7 @@ def build_index():
 <p class="lead">{T('Our own accessory range in black and copper. Glass, case, charger and cable.', 'எங்கள் சொந்த ஆக்சசரீஸ் தொகுப்பு, கருப்பு மற்றும் காப்பர் நிறத்தில். கிளாஸ், கேஸ், சார்ஜர், கேபிள்.')}</p></div>
 <a class="btn fill" href="zenx.html">{T('See the full ZenX range', 'முழு ZenX தொகுப்பு')}</a></div>
 {zgrid()}
-<span class="sample">{T('Sample range. Models, sizes and prices to be added.', 'மாதிரி தொகுப்பு. மாடல், அளவு, விலை விரைவில் சேர்க்கப்படும்.')}</span>
+
 </div></section>
 
 <section class="sec alt cats" id="categories" aria-labelledby="catH"><div class="wrap">
@@ -483,7 +483,7 @@ def build_zenx():
 <section class="sec"><div class="wrap"><h2 class="t">{T('The ZenX range', 'ZenX தொகுப்பு')}</h2>
 <p class="lead">{T('Four pieces to start with. Tap any card to ask the price and stock for your phone model.', 'தொடக்கமாக நான்கு பொருட்கள். உங்கள் போன் மாடலுக்கான விலை, ஸ்டாக் அறிய எந்த கார்டையும் அழுத்துங்கள்.')}</p>
 {zgrid()}
-<span class="sample">{T('Sample range. Models, sizes and prices to be added.', 'மாதிரி தொகுப்பு. மாடல், அளவு, விலை விரைவில் சேர்க்கப்படும்.')}</span></div></section>
+</div></section>
 <section class="sec alt"><div class="wrap"><h2 class="t">{T('ZenX packaging', 'ZenX பேக்கேஜிங்')}</h2>
 <p class="lead">{T('Slim boxes with a pull tab and a clean geometric design.', 'இழுக்கும் பட்டையுடன் மெலிதான பெட்டிகள், தூய வடிவியல் டிசைன்.')}</p>
 <div class="gal"><figure><img src="img/zenx-copper.jpg" alt="ZenX range in black and copper packaging" width="1800" height="1031" loading="lazy"><figcaption>{T('Black and copper', 'கருப்பு & காப்பர்')}</figcaption></figure>

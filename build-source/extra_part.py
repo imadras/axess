@@ -76,7 +76,7 @@ def build_catalogue():
                'டெம்பர்டு கிளாஸ், கேஸ், சார்ஜர், இயர்போன், ஹெட்போன், கார், லேப்டாப் ஆக்சசரீஸ், வாட்ச் ஸ்ட்ராப்.')
     b += f'''<section class="sec"><div class="wrap"><h2 class="t" id="cgH">{T('Choose a category', 'வகையைத் தேர்ந்தெடுங்கள்')}</h2>
 <p class="lead">{T('Tap Check price and stock on any item. WhatsApp opens with the item already typed. Looking for your phone model? Use the model search.', 'எந்தப் பொருளிலும் "விலை, ஸ்டாக் பார்க்க" அழுத்துங்கள். பொருளின் பெயர் ஏற்கனவே வாட்ஸ்அப்பில் இருக்கும். உங்கள் போன் மாடல் தேட மாடல் தேடலைப் பயன்படுத்துங்கள்.')}</p>
-<span class="sample">{T('Sample items. Real products and prices coming soon.', 'மாதிரி பொருட்கள். உண்மையான பொருட்கள், விலைகள் விரைவில்.')}</span>
+
 <div class="tools"><input class="search" id="q" type="search" placeholder="Search items" data-en-ph="Search items" data-ta-ph="பொருளைத் தேடுங்கள்" aria-label="Search items"><div class="chips" id="chips" role="group" aria-label="Categories">{chips}</div></div>
 <div class="grid" id="grid">{cards}</div>
 <div class="empty" id="empty" hidden>{T('No item found. Ask us on WhatsApp, we may have it.', 'பொருள் கிடைக்கவில்லை. வாட்ஸ்அப்பில் கேளுங்கள், எங்களிடம் இருக்கலாம்.')}</div>
