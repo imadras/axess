@@ -23,6 +23,23 @@
   window.AXESS = { refresh: apply, lang: function () { return cur; } };
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
 
+  /* offer strip: scroll right to left */
+  var ob = $('.offerbar .wrap');
+  if (ob && !reduce && !ob.querySelector('.ob-track')) {
+    var obt = d.createElement('div'), obs = d.createElement('div');
+    obt.className = 'ob-track'; obs.className = 'ob-set';
+    while (ob.firstChild) obs.appendChild(ob.firstChild);
+    obt.appendChild(obs);
+    for (var oi = 0; oi < 2; oi++) {
+      var oc = obs.cloneNode(true);
+      oc.setAttribute('aria-hidden', 'true');
+      $$('a', oc).forEach(function (a) { a.tabIndex = -1; });
+      obt.appendChild(oc);
+    }
+    ob.appendChild(obt);
+    ob.classList.add('run');
+  }
+
   /* theme */
   var tb = $('#themeBtn');
   if (tb) tb.addEventListener('click', function () {
@@ -155,7 +172,7 @@
   /* back to top */
   var tt = $('#toTop');
   if (tt) {
-    var onScroll = function () { tt.hidden = (window.pageYOffset || root.scrollTop) < 700; };
+    var onScroll = function () { tt.hidden = (window.pageYOffset || root.scrollTop) < 400; };
     window.addEventListener('scroll', onScroll, { passive: true });
     tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
     onScroll();

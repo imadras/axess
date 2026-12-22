@@ -92,6 +92,7 @@ OFFERS = [
     ('10% discount on tempered glass and case combo', 'டெம்பர்டு கிளாஸ் & கேஸ் காம்போவுக்கு 10% தள்ளுபடி', 'cases.html', False, 'glass'),
     ('Mobile skins from ₹99', 'மொபைல் ஸ்கின்கள் ₹99 முதல்', 'catalogue.html#cases', False, 'skin'),
     ('Free accessories* for all phone purchases from XMOBILES', 'XMOBILES-இல் போன் வாங்கும் அனைவருக்கும் இலவச ஆக்சசரீஸ்*', 'https://www.xmobiles.in/', True, 'charger'),
+    ('Special deal for content creator packs', 'கன்டென்ட் கிரியேட்டர் பேக்குகளுக்கு சிறப்பு சலுகை', 'creators.html', False, 'mic'),
 ]
 
 
@@ -103,7 +104,7 @@ def offer_bar():
 def offers_strip():
     cards = ''.join(
         f'<a class="offer" href="{h}"{" target=_blank rel=noopener" if ext else ""}><span class="oi">{svg80(ic)}</span><b>{T(a, b)}</b><span class="go">{T("See offer", "ஆஃபரைப் பார்க்க")}</span></a>'
-        for a, b, h, ext, ic in OFFERS)
+        for a, b, h, ext, ic in OFFERS[:3])
     return f'''<section class="sec offers" aria-labelledby="ofH"><div class="wrap"><h2 class="t" id="ofH">{T('Offers', 'ஆஃபர்கள்')}</h2>
 <div class="offergrid">{cards}</div>
 <p class="fine">{T('*Terms apply. Ask in store or on WhatsApp for details.', '*நிபந்தனைகள் பொருந்தும். விவரங்களுக்கு கடையில் அல்லது வாட்ஸ்அப்பில் கேளுங்கள்.')} <a href="https://www.xmobiles.in/" target="_blank" rel="noopener">{T('Visit XMOBILES: www.xmobiles.in', 'XMOBILES தளம்: www.xmobiles.in')}</a></p></div></section>
