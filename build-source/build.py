@@ -1,4 +1,8 @@
-import html, urllib.parse, json, os
+import html, urllib.parse, json, os, hashlib
+
+# version tag for style.css, app.js and models.js, so browsers fetch fresh copies after each change
+_SRC = os.path.dirname(os.path.abspath(__file__))
+ASSET_V = hashlib.sha1(b''.join(open(os.path.join(_SRC, f), 'rb').read() for f in ('../style.css', '../app.js', 'models_part.py'))).hexdigest()[:8]
 
 OUT = '/home/claude/site'
 WA = '918098844448'
@@ -181,7 +185,7 @@ def head(title, desc, path, search, extra=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
 <script>try{{var t=localStorage.getItem('axess-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={ASSET_V}">
 {extra}</head>
 <body>
 '''
@@ -227,7 +231,7 @@ def footer(forms=False):
 <button type="button" class="totop" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14 L12 8 L18 14"/></svg></button>
 <a class="fab" href="{wa('Hi AXESS, I have a question about an item.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WAI}</a>
 <div class="mbar"><a href="tel:{TEL}">{CALLI}{T('Call', 'அழைக்க')}</a><a class="w" href="{wa('Hi AXESS, I have a question about an item.')}" target="_blank" rel="noopener">{WAI}WhatsApp</a><a href="{MAPS}" target="_blank" rel="noopener">{PINI}{T('Map', 'வரைபடம்')}</a></div>
-<script src="app.js"></script>
+<script src="app.js?v={ASSET_V}"></script>
 {HOT if forms else ''}
 </body>
 </html>
@@ -463,7 +467,7 @@ def build_index():
 <a class="stile" href="{YT}" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5 L15 12 L10 14.5 Z"/></svg></span><span><b>YouTube</b><small>@axessmobiles</small></span></a>
 </div></div></section>
 '''
-    body += '<script src="models.js"></script>\n'
+    body += f'<script src="models.js?v={ASSET_V}"></script>\n'
     body += footer(True)
     write('index.html', body)
 

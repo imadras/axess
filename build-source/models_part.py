@@ -223,6 +223,6 @@ def build_models():
                'Choose your brand and model. We show what fits, then you check price and stock on WhatsApp.',
                'பிராண்ட், மாடலைத் தேர்ந்தெடுங்கள். எது பொருந்தும் என்று காட்டுவோம், பிறகு விலை, ஸ்டாக்கை வாட்ஸ்அப்பில் பாருங்கள்.')
 
-    b += finder_block() + '<script src="models.js"></script>\n'
+    b += finder_block() + f'<script src="models.js?v={ASSET_V}"></script>\n'
     b += footer(True)
     write('models.html', b)

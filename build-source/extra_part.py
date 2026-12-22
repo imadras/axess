@@ -334,7 +334,7 @@ def _tamil_version(src, path):
     s = s.replace(f'<meta property="og:url" content="{url_en}">', f'<meta property="og:url" content="{url_ta}">')
     # asset paths now live one folder up
     ext = r'(?:css|js|png|jpg|jpeg|webp|svg|ico|xml|webmanifest|txt)'
-    s = re.sub(r'((?:href|src)=")(?!https?:|/|#|mailto:|tel:|\.\./)([^"#?]*\.' + ext + r')(")', r'\g<1>../\2\3', s)
+    s = re.sub(r'((?:href|src)=")(?!https?:|/|#|mailto:|tel:|\.\./)([^"#?]*\.' + ext + r')((?:\?[^"#]*)?")', r'\g<1>../\2\3', s)
     # Tamil FAQ markup for search
     qa = re.findall(r'<details><summary><span[^>]*>(.*?)</span></summary><p><span[^>]*>(.*?)</span></p></details>', s, flags=re.S)
     if qa:
