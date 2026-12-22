@@ -171,7 +171,9 @@ MODELS_JS = r"""(function () {
 """
 
 
-BRAND_LOGO = {'apple': 'apple', 'samsung': 'samsung', 'vivo': 'vivo', 'oppo': 'oppo', 'realme': 'realme', 'poco': 'poco',
+# tile label when it should differ from the brand name (you asked for iPhone text, no Apple logo)
+BRAND_LABEL = {'apple': 'iPhone'}
+BRAND_LOGO = {'samsung': 'samsung', 'vivo': 'vivo', 'oppo': 'oppo', 'realme': 'realme', 'poco': 'poco',
               'motorola': 'motorola', 'nothing': 'nothing', 'oneplus': 'oneplus', 'google': 'google', 'tecno': 'tecno'}
 
 
@@ -179,9 +181,10 @@ def finder_block():
     tiles = ''
     for b, mm in BRANDS:
         s = slug(b)
+        nm = BRAND_LABEL.get(s, b)
         lg = (f'<span class="lg"><img src="img/brands/color/{BRAND_LOGO[s]}.png" alt="" loading="lazy"></span>' if s in BRAND_LOGO
-              else f'<span class="lg txt">{e(b)}</span>')
-        tiles += f'<button type="button" class="btile" data-b="{s}" aria-pressed="false" aria-label="{e(b)}">{lg}<span class="bn">{e(b)}</span></button>'
+              else f'<span class="lg txt">{e(nm)}</span>')
+        tiles += f'<button type="button" class="btile" data-b="{s}" aria-pressed="false" aria-label="{e(nm)}">{lg}<span class="bn">{e(nm)}</span></button>'
     return f'''<section class="sec fx"><div class="wrap"><div class="selbox">
 <h2 class="s" id="selH">{T('Select your phone', 'உங்கள் போனைத் தேர்ந்தெடுங்கள்')}</h2>
 <p class="hint" style="margin:14px 0 8px">{T('1. Choose your brand', '1. பிராண்டைத் தேர்ந்தெடுங்கள்')}</p>
