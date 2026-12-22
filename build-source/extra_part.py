@@ -408,14 +408,25 @@ def trust_bar():
 
 
 def hero_art():
-    return """<svg class="heroart" viewBox="0 0 440 360" role="img" aria-label="Illustration of a phone, a clear case, earbuds, a charger and a cable">
-<ellipse cx="220" cy="332" rx="190" ry="16" fill="#101828" opacity=".08"/>
-<g transform="translate(250 24) rotate(8 60 140)"><rect width="128" height="268" rx="22" fill="none" stroke="#2f6bff" stroke-width="3" stroke-dasharray="1 0" opacity=".55"/><rect x="6" y="6" width="116" height="256" rx="17" fill="#fff" opacity=".35"/><rect x="14" y="14" width="44" height="44" rx="11" fill="none" stroke="#2f6bff" stroke-width="2.5" opacity=".5"/></g>
-<g transform="translate(128 16) rotate(-4 70 150)"><rect width="150" height="292" rx="26" fill="#6f9bff"/><rect x="6" y="6" width="138" height="280" rx="21" fill="#8fb2ff"/><rect x="16" y="16" width="62" height="62" rx="16" fill="#2f6bff" opacity=".9"/><circle cx="34" cy="34" r="11" fill="#101828"/><circle cx="60" cy="34" r="11" fill="#101828"/><circle cx="47" cy="59" r="11" fill="#101828"/><circle cx="108" cy="30" r="5" fill="#eaf2ff"/></g>
-<g transform="translate(20 214)"><rect width="140" height="96" rx="30" fill="#fff" stroke="#c9d8f5" stroke-width="2"/><path d="M0 44h140" stroke="#c9d8f5" stroke-width="2"/><rect x="46" y="56" width="48" height="10" rx="5" fill="#e3ecfb"/><ellipse cx="42" cy="26" rx="17" ry="20" fill="#f4f8ff" stroke="#c9d8f5" stroke-width="2"/><ellipse cx="98" cy="26" rx="17" ry="20" fill="#f4f8ff" stroke="#c9d8f5" stroke-width="2"/></g>
-<g transform="translate(308 232)"><rect x="8" y="0" width="12" height="22" rx="2" fill="#9aa7bf"/><rect x="48" y="0" width="12" height="22" rx="2" fill="#9aa7bf"/><rect x="0" y="20" width="76" height="70" rx="14" fill="#101828"/><path d="M42 36l-9 17h9l-5 16 14-21h-10l6-12z" fill="#7aa5ff"/></g>
-<path d="M170 322c40 14 90 12 130-8" fill="none" stroke="#101828" stroke-width="7" stroke-linecap="round" opacity=".8"/>
-</svg>"""
+    # Floating product photos for the first hero slide. Phones: Apple and Samsung product images.
+    # Accessories: Unsplash License photos and AXESS's own ZenX glass photo. Sources in img/hero/CREDITS.md.
+    acc = [
+        ('glass', 'Tempered glass', 'டெம்பர்டு கிளாஸ்'),
+        ('case', 'Phone case', 'போன் கேஸ்'),
+        ('charger', 'Fast charger', 'ஃபாஸ்ட் சார்ஜர்'),
+        ('cable', 'Charging cable', 'சார்ஜிங் கேபிள்'),
+        ('tws', 'Wireless earbuds', 'வயர்லெஸ் இயர்பட்ஸ்'),
+        ('stand', 'Mobile stand', 'மொபைல் ஸ்டாண்ட்'),
+    ]
+    tiles = ''.join(
+        f'<figure class="acc acc-{k}" style="--i:{n}"><img src="img/hero/{k}.webp" alt="" width="400" height="300" decoding="async">'
+        f'<figcaption>{T(en, ta)}</figcaption></figure>'
+        for n, (k, en, ta) in enumerate(acc))
+    return ('<div class="pstage">'
+            '<span class="pring" aria-hidden="true"></span>'
+            '<figure class="ph ph-ip"><img src="img/hero/iphone-18-pro.webp" alt="iPhone 18 Pro" width="404" height="640" fetchpriority="high"><figcaption>iPhone 18 Pro</figcaption></figure>'
+            '<figure class="ph ph-gs"><img src="img/hero/galaxy-s26.webp" alt="Samsung Galaxy S26" width="536" height="640" decoding="async"><figcaption>Galaxy S26</figcaption></figure>'
+            f'{tiles}</div>')
 
 
 def _hpcards(items):

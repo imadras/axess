@@ -125,7 +125,7 @@
     $('.hs-prev', hs).addEventListener('click', function () { hgo(hi - 1); hplay(); });
     $('.hs-next', hs).addEventListener('click', function () { hgo(hi + 1); hplay(); });
     hd.forEach(function (b, k) { b.addEventListener('click', function () { hgo(k); hplay(); }); });
-    function hmark() { hp.setAttribute('aria-pressed', String(hUser)); hp.setAttribute('aria-label', hUser ? 'Play slideshow' : 'Pause slideshow'); }
+    function hmark() { hs.classList.toggle('hs-paused', hUser); hp.setAttribute('aria-pressed', String(hUser)); hp.setAttribute('aria-label', hUser ? 'Play slideshow' : 'Pause slideshow'); }
     hp.addEventListener('click', function () { hUser = !hUser; hmark(); hplay(); });
     hs.addEventListener('mouseenter', function () { hHold = true; hstop(); });
     hs.addEventListener('mouseleave', function () { hHold = false; hplay(); });

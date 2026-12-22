@@ -486,3 +486,30 @@ a{color:inherit}
 .fx .pmh{margin:38px 0 16px}
 .btile .lg{display:flex;align-items:center;justify-content:center}
 .btile .lg img{width:auto;height:auto;max-width:100%;max-height:100%}
+/* hero product photos */
+.pstage{position:relative;width:100%;max-width:470px;margin-left:auto;aspect-ratio:47/42}
+.pstage::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,var(--tint),transparent 70%);pointer-events:none}
+.pring{position:absolute;left:12%;top:8%;width:76%;aspect-ratio:1;border:1.5px dashed var(--line);border-radius:50%;animation:pspin 60s linear infinite}
+.pstage figure{position:absolute;margin:0}
+.pstage .ph{bottom:6%;animation:pup .8s cubic-bezier(.2,.8,.2,1) both,pfloat 6s ease-in-out .8s infinite}
+.pstage .ph img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.pstage .ph figcaption{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font:600 11.5px var(--font);letter-spacing:.02em;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.ph-ip{left:13%;width:39%;rotate:-5deg;z-index:2}
+.ph-gs{left:44%;width:45%;rotate:4deg;z-index:1;animation-delay:.12s,1.1s!important;animation-duration:.8s,7s!important}
+.acc{width:23%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 4px 0;box-shadow:0 10px 24px rgba(0,0,0,.22);z-index:3;animation:ppop .55s cubic-bezier(.2,.9,.3,1.3) calc(.35s + var(--i)*.09s) both,pbob 5s ease-in-out calc(1s + var(--i)*.4s) infinite}
+.acc img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.acc figcaption{font:600 11px/1.2 var(--font);color:var(--text);text-align:center;padding:5px 2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-glass{left:0;top:2%;rotate:-6deg}
+.acc-case{right:0;top:0;rotate:5deg}
+.acc-charger{left:-2%;top:38%;rotate:4deg}
+.acc-cable{right:-2%;top:36%;rotate:-4deg}
+.acc-tws{left:4%;bottom:2%;rotate:-3deg}
+.acc-stand{right:3%;bottom:0;rotate:6deg}
+@keyframes pup{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes ppop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes pbob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes pspin{to{rotate:360deg}}
+.hs-paused .pstage *{animation-play-state:paused!important}
+@media (max-width:860px){.pstage{margin:0 auto;max-width:380px}.acc figcaption{font-size:10px;padding:4px 2px 5px}.pstage .ph figcaption{font-size:10.5px}}
+@media (max-width:380px){.acc{width:25%}}
