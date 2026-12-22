@@ -11,7 +11,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WAI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5.5 15.5 A8.5 8.5 0 1 1 8.5 18.5 Z"/><path d="M9 9.5 C9 12 12 15 14.5 15 L15.5 13.8 L13.8 12.8 L13 13.4 C12 13 11.2 12.2 10.8 11.2 L11.4 10.4 L10.4 8.8 Z"/></svg>';
   var st = { b: null, m: null };
-  var brandBox = $('#brands'), modelBox = $('#models'), modelList = $('#modelList'), res = $('#result'), steps = $$('#stepbar li');
+  var brandBox = $('#brands'), modelBox = $('#models'), modelList = $('#modelList'), res = $('#result');
   var mq = $('#mq'), hits = $('#hits'), pop = $('#pop');
   function findBrand(s) { for (var i = 0; i < DATA.length; i++) if (DATA[i].s === s) return DATA[i]; return null; }
   function wa(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
@@ -21,14 +21,19 @@
   function mchip(brand, model, pressed, label) {
     return '<button type="button" class="mchip" data-b="' + at(brand.s) + '" data-m="' + at(model[0]) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + tx(label || model[0]) + '</button>';
   }
+  var ta = d.documentElement.getAttribute('lang') === 'ta';
+  var msel = $('#msel'), mgo = $('#mgo');
+  function fillSelect() {
+    if (!msel) return;
+    if (!st.b) { msel.innerHTML = '<option value="">' + (ta ? 'முதலில் பிராண்டைத் தேர்ந்தெடுங்கள்' : 'Choose a brand first') + '</option>'; msel.disabled = true; return; }
+    msel.disabled = false;
+    msel.innerHTML = '<option value="">' + (ta ? 'உங்கள் போன் மாடலைத் தேர்ந்தெடுங்கள்' : 'Choose your phone model') + '</option>' +
+      st.b.m.map(function (m) { return '<option value="' + at(m[0]) + '"' + (st.m && st.m[0] === m[0] ? ' selected' : '') + '>' + tx(m[0]) + '</option>'; }).join('');
+  }
   function draw() {
     $$('.btile', brandBox).forEach(function (b) { b.setAttribute('aria-pressed', String(!!st.b && b.getAttribute('data-b') === st.b.s)); });
-    steps.forEach(function (li, i) { li.classList.toggle('on', i === 0 || (i === 1 && !!st.b) || (i === 2 && !!st.m)); });
-    if (st.b) {
-      modelBox.hidden = false;
-      $('#brandName').textContent = st.b.b;
-      modelList.innerHTML = st.b.m.map(function (m) { return mchip(st.b, m, !!st.m && st.m[0] === m[0]); }).join('');
-    } else { modelBox.hidden = true; }
+    fillSelect();
+    modelBox.hidden = true;
     if (st.b && st.m) renderResult(); else { res.hidden = true; res.innerHTML = ''; }
     refresh();
   }
@@ -57,7 +62,7 @@
     if (model) for (var i = 0; i < b.m.length; i++) if (b.m[i][0] === model) st.m = b.m[i];
     setHash(st.m ? b.s + '-' + slug(st.m[0]) : b.s);
     draw();
-    var tgt = st.m ? res : modelBox;
+    var tgt = st.m ? res : (msel || modelBox);
     if (scroll) tgt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
   function fromHash() {
@@ -71,11 +76,17 @@
   }
   brandBox.addEventListener('click', function (e) { var t = e.target.closest('.btile'); if (t) pick(t.getAttribute('data-b'), null, true); });
   d.addEventListener('click', function (e) { var t = e.target.closest('.mchip'); if (t) pick(t.getAttribute('data-b'), t.getAttribute('data-m'), true); });
+  var PHONE = '<svg viewBox="0 0 40 64" aria-hidden="true"><rect x="6" y="3" width="28" height="58" rx="6"/><rect x="11" y="8" width="11" height="11" rx="3"/><circle class="f" cx="16.5" cy="13.5" r="2.4"/></svg>';
   pop.innerHTML = POP.map(function (p) {
     var b = null; DATA.forEach(function (x) { if (x.b === p[0]) b = x; });
     var m = b.m.filter(function (z) { return z[0] === p[1]; })[0];
-    return mchip(b, m, false, p[0] + ' ' + p[1]);
+    return '<button type="button" class="mchip pm" data-b="' + at(b.s) + '" data-m="' + at(m[0]) + '" aria-pressed="false">' + PHONE + '<b>' + tx(p[0] + ' ' + m[0]) + '</b><small>' + (ta ? 'ஆக்சசரீஸ் பார்க்க' : 'See accessories') + '</small></button>';
   }).join('');
+  if (mgo) mgo.addEventListener('click', function () {
+    if (!st.b) { var f = $('.btile', brandBox); if (f) f.focus(); return; }
+    if (msel && msel.value) pick(st.b.s, msel.value, true); else if (msel) msel.focus();
+  });
+  if (msel) msel.addEventListener('change', function () { if (st.b && msel.value) pick(st.b.s, msel.value, false); });
   function search() {
     var q = (mq.value || '').toLowerCase().trim();
     if (q.length < 2) { hits.innerHTML = ''; return; }

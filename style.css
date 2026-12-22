@@ -412,3 +412,42 @@ a{color:inherit}
 .mapbox iframe{display:block;width:100%;height:380px;border:0}
 .fine a{color:var(--accent);font-weight:600}
 @media (max-width:700px){.mapbox iframe{height:300px}}
+/* ---- home hero, trust bar, phone selector with brand logos */
+.trust{background:var(--bg2);border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;margin:0 auto;padding-top:14px;padding-bottom:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust li{display:flex;align-items:center;gap:12px}
+.trust svg{width:30px;height:30px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.trust b{display:block;font-size:14.5px;line-height:1.25}.trust small{display:block;color:var(--muted);font-size:13px}
+@media (max-width:860px){.trust ul{grid-template-columns:repeat(2,1fr)}}
+.hero2{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:46px 0 22px}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero2 h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.02em}
+.hero2 h1 em{font-style:normal;color:var(--accent)}
+.hero2 p{margin:16px 0 26px;max-width:46ch;color:var(--muted);font-size:18px}
+.btn.big{min-height:54px;padding:0 30px;font-size:17px}
+.heroart{width:100%;height:auto;max-height:380px;display:block}
+@media (max-width:860px){.hgrid{grid-template-columns:1fr}.hart{order:-1;max-width:340px;margin:0 auto}.hero2{padding-top:26px}}
+.selbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(16,24,40,.06)}
+.selbox h2.s{font-size:26px;margin:0 0 10px}
+.brandgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.btile{min-height:0;gap:8px;align-items:center;text-align:center;padding:10px 8px 9px;font:600 14px var(--font)}
+.btile .lg{width:100%;height:52px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;padding:6px}
+.btile .lg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.btile .lg.txt{color:#101828;font:700 17px var(--font)}
+.btile[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.selrow{display:flex;gap:12px;flex-wrap:wrap}
+.selrow select{flex:1 1 280px;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font:500 16px var(--font);padding:0 16px}
+.selrow select:disabled{opacity:.65}
+.selrow .btn{min-height:52px}
+.pmh{margin:38px 0 16px}
+.pmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.mchip.pm{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;border-radius:18px;background:var(--surface);min-height:0;text-align:center;font-size:17px}
+.mchip.pm svg{width:34px;height:54px;stroke:var(--accent);fill:none;stroke-width:2.4}
+.mchip.pm svg .f{fill:var(--accent);stroke:none}
+.mchip.pm small{color:var(--muted);font-weight:500;font-size:13px}
+.mchip.pm:hover{border-color:var(--accent);transform:translateY(-2px)}
+.trust li::before{display:none!important}
+.btile .lg img{width:100%;height:100%;object-fit:contain}
+.fx .pmh{margin:38px 0 16px}
+.btile .lg{display:flex;align-items:center;justify-content:center}
+.btile .lg img{width:auto;height:auto;max-width:100%;max-height:100%}

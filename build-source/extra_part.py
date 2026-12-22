@@ -309,10 +309,16 @@ def _tamil_version(src, path):
         return re.sub(r'aria-label="[^"]*"', 'aria-label="' + mm.group(1) + '"', tag) if mm else tag
     s = re.sub(r'<\w+\b[^>]*data-ta-aria="[^"]*"[^>]*>', ar, s)
     # title and description from the first Tamil heading and lead paragraph
-    h1 = re.search(r'<h1[^>]*data-ta="([^"]*)"', s) or re.search(r'<h1>\s*<span[^>]*data-ta="([^"]*)"', s)
+    h1m = re.search(r'<h1[^>]*>(.*?)</h1>', s, flags=re.S)
+    h1 = None
+    if h1m:
+        parts = re.findall(r'data-ta="([^"]*)"', h1m.group(0))
+        if parts:
+            class _H: pass
+            h1 = _H(); h1.group = lambda n, _p=''.join(parts).strip(): _p
     lead = re.search(r'</h1>\s*<p[^>]*>\s*<span[^>]*data-ta="([^"]*)"', s)
     if h1:
-        title = h1.group(1) + ' | AXESS பெரம்பலூர்'
+        title = h1.group(1).rstrip('.') + ' | AXESS பெரம்பலூர்'
         s = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', s, count=1, flags=re.S)
         s = re.sub(r'(<meta property="og:title" content=")[^"]*"', r'\g<1>' + title + '"', s)
     if lead:
@@ -382,3 +388,43 @@ def map_embed():
 <p class="fine">{T('Opp to Vallalar Hotel, First Floor, New Bus Stand, Perambalur.', 'வள்ளலார் ஹோட்டல் எதிரில், முதல் தளம், புதிய பேருந்து நிலையம், பெரம்பலூர்.')}</p>
 <div class="cta"><a class="btn fill" href="{MAPS}" target="_blank" rel="noopener">{T('Open in Google Maps', 'Google Maps-இல் திறக்க')}</a></div></div></section>
 '''
+
+
+# ---------------------------------------------------------------- home: trust bar and hero
+def _ti(path):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{path}</svg>'
+
+
+def trust_bar():
+    items = [
+        (_ti('<rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'), ('Local delivery', 'உள்ளூர் டெலிவரி'), ('in Perambalur', 'பெரம்பலூரில்')),
+        (_ti('<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'), ('Original OEM options', 'ஒரிஜினல் OEM தேர்வுகள்'), ('with brand warranty', 'பிராண்ட் வாரண்டியுடன்')),
+        (_ti('<path d="M5 18V12a7 7 0 0 1 14 0v6"/><rect x="3" y="12" width="4" height="7" rx="1.5"/><rect x="17" y="12" width="4" height="7" rx="1.5"/>'), ('Local support', 'உள்ளூர் சப்போர்ட்'), ('in Perambalur', 'பெரம்பலூரில்')),
+        (_ti('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'), ('Phone pickup', 'போன் பிக்அப்'), ('for repair and service', 'ரிப்பேர், சர்வீஸுக்கு')),
+    ]
+    cells = ''.join(f'<li>{ic}<span><b>{T(*a)}</b><small>{T(*b)}</small></span></li>' for ic, a, b in items)
+    return f'<div class="trust" role="region" aria-label="Why shop with AXESS"><ul class="wrap">{cells}</ul></div>\n'
+
+
+def hero_art():
+    return """<svg class="heroart" viewBox="0 0 440 360" role="img" aria-label="Illustration of a phone, a clear case, earbuds, a charger and a cable">
+<ellipse cx="220" cy="332" rx="190" ry="16" fill="#101828" opacity=".08"/>
+<g transform="translate(250 24) rotate(8 60 140)"><rect width="128" height="268" rx="22" fill="none" stroke="#2f6bff" stroke-width="3" stroke-dasharray="1 0" opacity=".55"/><rect x="6" y="6" width="116" height="256" rx="17" fill="#fff" opacity=".35"/><rect x="14" y="14" width="44" height="44" rx="11" fill="none" stroke="#2f6bff" stroke-width="2.5" opacity=".5"/></g>
+<g transform="translate(128 16) rotate(-4 70 150)"><rect width="150" height="292" rx="26" fill="#6f9bff"/><rect x="6" y="6" width="138" height="280" rx="21" fill="#8fb2ff"/><rect x="16" y="16" width="62" height="62" rx="16" fill="#2f6bff" opacity=".9"/><circle cx="34" cy="34" r="11" fill="#101828"/><circle cx="60" cy="34" r="11" fill="#101828"/><circle cx="47" cy="59" r="11" fill="#101828"/><circle cx="108" cy="30" r="5" fill="#eaf2ff"/></g>
+<g transform="translate(20 214)"><rect width="140" height="96" rx="30" fill="#fff" stroke="#c9d8f5" stroke-width="2"/><path d="M0 44h140" stroke="#c9d8f5" stroke-width="2"/><rect x="46" y="56" width="48" height="10" rx="5" fill="#e3ecfb"/><ellipse cx="42" cy="26" rx="17" ry="20" fill="#f4f8ff" stroke="#c9d8f5" stroke-width="2"/><ellipse cx="98" cy="26" rx="17" ry="20" fill="#f4f8ff" stroke="#c9d8f5" stroke-width="2"/></g>
+<g transform="translate(308 232)"><rect x="8" y="0" width="12" height="22" rx="2" fill="#9aa7bf"/><rect x="48" y="0" width="12" height="22" rx="2" fill="#9aa7bf"/><rect x="0" y="20" width="76" height="70" rx="14" fill="#101828"/><path d="M42 36l-9 17h9l-5 16 14-21h-10l6-12z" fill="#7aa5ff"/></g>
+<path d="M170 322c40 14 90 12 130-8" fill="none" stroke="#101828" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</svg>"""
+
+
+def hero2():
+    return f'''<section class="hero2"><div class="wrap hgrid"><div class="hcopy">
+<h1>{T('Find the right ', 'உங்கள் போனுக்கு பொருந்தும் ')}<em>{T('accessories', 'ஆக்சசரீஸைக்')}</em>{T(' for your phone.', ' கண்டுபிடியுங்கள்.')}</h1>
+<p>{T('Covers, screen protectors, chargers, cables, audio and more, at AXESS Perambalur. Pick your phone, we show what fits, then you check price and stock on WhatsApp.', 'கவர், ஸ்கிரீன் ப்ரொடெக்டர், சார்ஜர், கேபிள், ஆடியோ மற்றும் பல, AXESS பெரம்பலூரில். உங்கள் போனைத் தேர்ந்தெடுங்கள், பொருந்துவதைக் காட்டுவோம், பிறகு விலை, ஸ்டாக்கை வாட்ஸ்அப்பில் பாருங்கள்.')}</p>
+<a class="btn fill big" href="catalogue.html">{T('Shop accessories', 'ஆக்சசரீஸ் பார்க்க')} <span aria-hidden="true">&rarr;</span></a>
+</div><div class="hart">{hero_art()}</div></div></section>
+'''
+
+
+def home_hero():
+    return trust_bar() + hero2()

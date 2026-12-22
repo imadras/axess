@@ -75,7 +75,7 @@ MODELS_JS = r"""(function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WAI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5.5 15.5 A8.5 8.5 0 1 1 8.5 18.5 Z"/><path d="M9 9.5 C9 12 12 15 14.5 15 L15.5 13.8 L13.8 12.8 L13 13.4 C12 13 11.2 12.2 10.8 11.2 L11.4 10.4 L10.4 8.8 Z"/></svg>';
   var st = { b: null, m: null };
-  var brandBox = $('#brands'), modelBox = $('#models'), modelList = $('#modelList'), res = $('#result'), steps = $$('#stepbar li');
+  var brandBox = $('#brands'), modelBox = $('#models'), modelList = $('#modelList'), res = $('#result');
   var mq = $('#mq'), hits = $('#hits'), pop = $('#pop');
   function findBrand(s) { for (var i = 0; i < DATA.length; i++) if (DATA[i].s === s) return DATA[i]; return null; }
   function wa(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
@@ -85,14 +85,19 @@ MODELS_JS = r"""(function () {
   function mchip(brand, model, pressed, label) {
     return '<button type="button" class="mchip" data-b="' + at(brand.s) + '" data-m="' + at(model[0]) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + tx(label || model[0]) + '</button>';
   }
+  var ta = d.documentElement.getAttribute('lang') === 'ta';
+  var msel = $('#msel'), mgo = $('#mgo');
+  function fillSelect() {
+    if (!msel) return;
+    if (!st.b) { msel.innerHTML = '<option value="">' + (ta ? 'முதலில் பிராண்டைத் தேர்ந்தெடுங்கள்' : 'Choose a brand first') + '</option>'; msel.disabled = true; return; }
+    msel.disabled = false;
+    msel.innerHTML = '<option value="">' + (ta ? 'உங்கள் போன் மாடலைத் தேர்ந்தெடுங்கள்' : 'Choose your phone model') + '</option>' +
+      st.b.m.map(function (m) { return '<option value="' + at(m[0]) + '"' + (st.m && st.m[0] === m[0] ? ' selected' : '') + '>' + tx(m[0]) + '</option>'; }).join('');
+  }
   function draw() {
     $$('.btile', brandBox).forEach(function (b) { b.setAttribute('aria-pressed', String(!!st.b && b.getAttribute('data-b') === st.b.s)); });
-    steps.forEach(function (li, i) { li.classList.toggle('on', i === 0 || (i === 1 && !!st.b) || (i === 2 && !!st.m)); });
-    if (st.b) {
-      modelBox.hidden = false;
-      $('#brandName').textContent = st.b.b;
-      modelList.innerHTML = st.b.m.map(function (m) { return mchip(st.b, m, !!st.m && st.m[0] === m[0]); }).join('');
-    } else { modelBox.hidden = true; }
+    fillSelect();
+    modelBox.hidden = true;
     if (st.b && st.m) renderResult(); else { res.hidden = true; res.innerHTML = ''; }
     refresh();
   }
@@ -121,7 +126,7 @@ MODELS_JS = r"""(function () {
     if (model) for (var i = 0; i < b.m.length; i++) if (b.m[i][0] === model) st.m = b.m[i];
     setHash(st.m ? b.s + '-' + slug(st.m[0]) : b.s);
     draw();
-    var tgt = st.m ? res : modelBox;
+    var tgt = st.m ? res : (msel || modelBox);
     if (scroll) tgt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
   function fromHash() {
@@ -135,11 +140,17 @@ MODELS_JS = r"""(function () {
   }
   brandBox.addEventListener('click', function (e) { var t = e.target.closest('.btile'); if (t) pick(t.getAttribute('data-b'), null, true); });
   d.addEventListener('click', function (e) { var t = e.target.closest('.mchip'); if (t) pick(t.getAttribute('data-b'), t.getAttribute('data-m'), true); });
+  var PHONE = '<svg viewBox="0 0 40 64" aria-hidden="true"><rect x="6" y="3" width="28" height="58" rx="6"/><rect x="11" y="8" width="11" height="11" rx="3"/><circle class="f" cx="16.5" cy="13.5" r="2.4"/></svg>';
   pop.innerHTML = POP.map(function (p) {
     var b = null; DATA.forEach(function (x) { if (x.b === p[0]) b = x; });
     var m = b.m.filter(function (z) { return z[0] === p[1]; })[0];
-    return mchip(b, m, false, p[0] + ' ' + p[1]);
+    return '<button type="button" class="mchip pm" data-b="' + at(b.s) + '" data-m="' + at(m[0]) + '" aria-pressed="false">' + PHONE + '<b>' + tx(p[0] + ' ' + m[0]) + '</b><small>' + (ta ? 'ஆக்சசரீஸ் பார்க்க' : 'See accessories') + '</small></button>';
   }).join('');
+  if (mgo) mgo.addEventListener('click', function () {
+    if (!st.b) { var f = $('.btile', brandBox); if (f) f.focus(); return; }
+    if (msel && msel.value) pick(st.b.s, msel.value, true); else if (msel) msel.focus();
+  });
+  if (msel) msel.addEventListener('change', function () { if (st.b && msel.value) pick(st.b.s, msel.value, false); });
   function search() {
     var q = (mq.value || '').toLowerCase().trim();
     if (q.length < 2) { hits.innerHTML = ''; return; }
@@ -160,43 +171,36 @@ MODELS_JS = r"""(function () {
 """
 
 
-# brand logo files in img/brands/<slug>.png, single colour, shown with a CSS mask; value is display height in px
-BRAND_LOGOS = {'samsung': 18, 'oneplus': 22, 'oppo': 22, 'vivo': 24, 'realme': 22, 'poco': 22, 'motorola': 22, 'nothing': 18, 'tecno': 20}
-# tile label when it should differ from the brand name
-BRAND_LABEL = {'apple': 'iPhone'}
+BRAND_LOGO = {'apple': 'apple', 'samsung': 'samsung', 'vivo': 'vivo', 'oppo': 'oppo', 'realme': 'realme', 'poco': 'poco',
+              'motorola': 'motorola', 'nothing': 'nothing', 'oneplus': 'oneplus', 'google': 'google', 'tecno': 'tecno'}
 
 
 def finder_block():
-    def tile(b, m):
+    tiles = ''
+    for b, mm in BRANDS:
         s = slug(b)
-        if s in BRAND_LOGOS:
-            h = BRAND_LOGOS[s]
-            name = (f'<span class="blogo" style="--logo:url(/img/brands/{s}.png);--lh:{h}px" aria-hidden="true"></span>'
-                    f'<span class="vh">{e(b)}</span>')
-            cls = 'btile haslogo'
-        else:
-            name, cls = e(BRAND_LABEL.get(s, b)), 'btile'
-        return f'<button type="button" class="{cls}" data-b="{s}" aria-pressed="false">{name}<small>{len(m)} {T("models", "மாடல்கள்")}</small></button>'
-    tiles = ''.join(tile(b, m) for b, m in BRANDS)
-    return f'''<section class="sec fx"><div class="wrap">
-
-<ol class="stepbar" id="stepbar"><li class="on"><b>1</b>{T('Brand', 'பிராண்ட்')}</li><li><b>2</b>{T('Model', 'மாடல்')}</li><li><b>3</b>{T('Accessories', 'ஆக்சசரீஸ்')}</li></ol>
-
-<div class="block"><h2 class="s">{T('Type your model', 'மாடலை டைப் செய்யுங்கள்')}</h2>
+        lg = (f'<span class="lg"><img src="img/brands/color/{BRAND_LOGO[s]}.png" alt="" loading="lazy"></span>' if s in BRAND_LOGO
+              else f'<span class="lg txt">{e(b)}</span>')
+        tiles += f'<button type="button" class="btile" data-b="{s}" aria-pressed="false" aria-label="{e(b)}">{lg}<span class="bn">{e(b)}</span></button>'
+    return f'''<section class="sec fx"><div class="wrap"><div class="selbox">
+<h2 class="s" id="selH">{T('Select your phone', 'உங்கள் போனைத் தேர்ந்தெடுங்கள்')}</h2>
+<p class="hint" style="margin:14px 0 8px">{T('1. Choose your brand', '1. பிராண்டைத் தேர்ந்தெடுங்கள்')}</p>
+<div class="brandgrid" id="brands">{tiles}</div>
+<p class="hint" style="margin:22px 0 8px">{T('2. Choose your model', '2. மாடலைத் தேர்ந்தெடுங்கள்')}</p>
+<div class="selrow"><select id="msel" aria-label="Choose your phone model" disabled><option value="">Choose a brand first</option></select>
+<button type="button" class="btn fill" id="mgo">{T('Find accessories', 'ஆக்சசரீஸ் தேட')}</button></div>
+<p class="hint" style="margin:22px 0 8px">{T('Or type your model', 'அல்லது மாடலை டைப் செய்யுங்கள்')}</p>
 <div class="msearch"><input class="search" id="mq" type="search" placeholder="For example A35 or iPhone 15" data-en-ph="For example A35 or iPhone 15" data-ta-ph="உதாரணம்: A35 அல்லது iPhone 15" aria-label="Search your phone model" autocomplete="off"></div>
-<div class="hits" id="hits" aria-live="polite"></div>
-<p class="hint">{T('Popular models', 'பிரபலமான மாடல்கள்')}</p><div class="mchips" id="pop" style="margin-top:8px"></div></div>
+<div class="hits" id="hits" aria-live="polite"></div></div>
 
-<div class="block"><h2 class="s">{T('Or choose your brand', 'அல்லது பிராண்டைத் தேர்ந்தெடுங்கள்')}</h2>
-<div class="brandgrid" id="brands">{tiles}</div></div>
+<h2 class="s pmh" id="pmH">{T('Popular models', 'பிரபலமான மாடல்கள்')}</h2>
+<div class="pmgrid" id="pop"></div>
 
 <div class="block" id="models" hidden><h2 class="s">{T('Choose your model', 'உங்கள் மாடலைத் தேர்ந்தெடுங்கள்')}: <span id="brandName"></span></h2>
 <div class="mchips" id="modelList"></div></div>
-
-<div class="block"><div class="result" id="result" hidden aria-live="polite"></div></div>
-
-<div class="panel" style="margin-top:40px"><h3>{T('Cannot find your model?', 'உங்கள் மாடல் கிடைக்கவில்லையா?')}</h3><p>{T('Send the brand and model on WhatsApp. We check what we have and reply with price and stock.', 'பிராண்ட், மாடலை வாட்ஸ்அப்பில் அனுப்புங்கள். எங்களிடம் உள்ளதை பார்த்து விலை, ஸ்டாக்குடன் பதிலளிப்போம்.')}</p>
-<div class="cta"><a class="btn wa" href="{wa('Hi AXESS, my phone brand and model is: ')}" target="_blank" rel="noopener">{WAI}{T('WhatsApp us your model', 'மாடலை வாட்ஸ்அப்பில் அனுப்புங்கள்')}</a></div></div>
+<div class="block" id="result" hidden></div>
+<div class="panel" style="margin-top:34px"><h3>{T('Cannot find your model?', 'உங்கள் மாடல் கிடைக்கவில்லையா?')}</h3><p>{T('Send the brand and model on WhatsApp. We check what we have and reply with price and stock.', 'பிராண்ட், மாடலை வாட்ஸ்அப்பில் அனுப்புங்கள். எங்களிடம் உள்ளதை பார்த்து விலை, ஸ்டாக்குடன் பதிலளிப்போம்.')}</p>
+<div class="cta"><a class="btn wa" href="{wa('Hi AXESS, my phone model is: ')}" target="_blank" rel="noopener">{WAI}{T('WhatsApp us your model', 'மாடலை வாட்ஸ்அப்பில் அனுப்புங்கள்')}</a></div></div>
 </div></section>
 '''
 
