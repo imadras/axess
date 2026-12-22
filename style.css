@@ -511,5 +511,5 @@ a{color:inherit}
 @keyframes pbob{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes pspin{to{rotate:360deg}}
 .hs-paused .pstage *{animation-play-state:paused!important}
-@media (max-width:860px){.pstage{margin:0 auto;max-width:380px}.acc figcaption{font-size:10px;padding:4px 2px 5px}.pstage .ph figcaption{font-size:10.5px}}
+@media (max-width:860px){.pstage{margin:0 auto;max-width:380px;width:min(380px,calc(100vw - 40px))}.acc figcaption{font-size:10px;padding:4px 2px 5px}.pstage .ph figcaption{font-size:10.5px}}
 @media (max-width:380px){.acc{width:25%}}
