@@ -418,13 +418,63 @@ def hero_art():
 </svg>"""
 
 
+def _hpcards(items):
+    # items: (icon_name, viewbox, name_en, name_ta, tag_en, tag_ta)
+    out = ''
+    for ic, vb, ne, nt, te, tt in items:
+        lib = I80 if vb == 80 else I24
+        out += (f'<div class="hp"><span class="hpi"><svg viewBox="0 0 {vb} {vb}" aria-hidden="true">{lib[ic]}</svg></span>'
+                f'<b>{T(ne, nt)}</b><span class="tag">{T(te, tt)}</span></div>')
+    return f'<div class="hprods">{out}</div>'
+
+
 def hero2():
-    return f'''<section class="hero2"><div class="wrap hgrid"><div class="hcopy">
-<h1>{T('Find the right ', 'உங்கள் போனுக்கு பொருந்தும் ')}<em>{T('accessories', 'ஆக்சசரீஸைக்')}</em>{T(' for your phone.', ' கண்டுபிடியுங்கள்.')}</h1>
+    def slide(i, n, label, copy, art, on=False):
+        hid = '' if on else ' aria-hidden="true"'
+        return (f'<div class="hslide{" on" if on else ""}" role="group" aria-roledescription="slide" aria-label="{i} of {n}: {label}"{hid}>'
+                f'<div class="wrap hgrid"><div class="hcopy">{copy}</div><div class="hart">{art}</div></div></div>')
+    s1 = f'''<h1>{T('Find the right ', 'உங்கள் போனுக்கு பொருந்தும் ')}<em>{T('accessories', 'ஆக்சசரீஸைக்')}</em>{T(' for your phone.', ' கண்டுபிடியுங்கள்.')}</h1>
 <p>{T('Covers, screen protectors, chargers, cables, audio and more, at AXESS Perambalur. Pick your phone, we show what fits, then you check price and stock on WhatsApp.', 'கவர், ஸ்கிரீன் ப்ரொடெக்டர், சார்ஜர், கேபிள், ஆடியோ மற்றும் பல, AXESS பெரம்பலூரில். உங்கள் போனைத் தேர்ந்தெடுங்கள், பொருந்துவதைக் காட்டுவோம், பிறகு விலை, ஸ்டாக்கை வாட்ஸ்அப்பில் பாருங்கள்.')}</p>
-<a class="btn fill big" href="catalogue.html">{T('Shop accessories', 'ஆக்சசரீஸ் பார்க்க')} <span aria-hidden="true">&rarr;</span></a>
-</div><div class="hart">{hero_art()}</div></div></section>
-'''
+<a class="btn fill big" href="catalogue.html">{T('Shop accessories', 'ஆக்சசரீஸ் பார்க்க')} <span aria-hidden="true">&rarr;</span></a>'''
+    s2 = f'''<p class="eyebrow">{T("This week's offers", 'இந்த வார ஆஃபர்கள்')}</p>
+<h2 class="h1">{T('Save on combos, ', 'காம்போ, ஸ்கின், சார்ஜரில் ')}<em>{T('skins and chargers.', 'சேமியுங்கள்.')}</em></h2>
+<p>{T('Pick a deal and tap WhatsApp. We confirm the price and stock for your phone.', 'ஒரு ஆஃபரைத் தேர்ந்தெடுத்து வாட்ஸ்அப்பை அழுத்துங்கள். உங்கள் போனுக்கான விலை, ஸ்டாக்கை உறுதி செய்வோம்.')}</p>
+<div class="cta"><a class="btn fill big" href="#ofH">{T('See all offers', 'அனைத்து ஆஃபர்கள்')} <span aria-hidden="true">&rarr;</span></a><a class="btn wa" href="{wa('Hi AXESS, please share this week offers for my phone. My phone model is: ')}" target="_blank" rel="noopener">{WAI}{T('Ask on WhatsApp', 'வாட்ஸ்அப்பில் கேளுங்கள்')}</a></div>'''
+    a2 = _hpcards([
+        ('glass', 80, 'Glass + clear case combo', 'கிளாஸ் + கிளியர் கேஸ் காம்போ', '10% off', '10% தள்ளுபடி'),
+        ('skin', 80, 'Printed mobile skin', 'பிரிண்டட் மொபைல் ஸ்கின்', 'From ₹99', '₹99 முதல்'),
+        ('charger', 80, 'ZenX charger + C to C cable', 'ZenX சார்ஜர் + C to C கேபிள்', 'Combo price', 'காம்போ விலை'),
+        ('case', 80, 'Free accessories with a new phone', 'புது போனுடன் இலவச ஆக்சசரீஸ்', 'At XMOBILES*', 'XMOBILES-இல்*'),
+    ])
+    s3 = f'''<p class="eyebrow">{T('Phone repair', 'மொபைல் ரிப்பேர்')}</p>
+<h2 class="h1">{T('Cracked screen or weak battery? ', 'உடைந்த திரை அல்லது பலவீனமான பேட்டரி? ')}<em>{T('We fix it here.', 'இங்கேயே சரிசெய்வோம்.')}</em></h2>
+<p>{T('Display, battery, charging port and camera repairs at the New Bus Stand, with phone pickup in Perambalur. Send your model for an estimate.', 'புதிய பேருந்து நிலையத்தில் டிஸ்ப்ளே, பேட்டரி, சார்ஜிங் போர்ட், கேமரா ரிப்பேர், பெரம்பலூரில் போன் பிக்அப்புடன். மதிப்பீட்டுக்கு உங்கள் மாடலை அனுப்புங்கள்.')}</p>
+<div class="cta"><a class="btn fill big" href="services.html">{T('See repairs', 'ரிப்பேர் பாருங்கள்')} <span aria-hidden="true">&rarr;</span></a><a class="btn wa" href="{wa('Hi AXESS, I need a repair estimate. My phone model is: ')}" target="_blank" rel="noopener">{WAI}{T('Get an estimate', 'மதிப்பீடு பெற')}</a></div>'''
+    a3 = _hpcards([
+        ('display', 24, 'Display replacement', 'டிஸ்ப்ளே மாற்றம்', 'Get estimate', 'மதிப்பீடு'),
+        ('battery', 24, 'Battery replacement', 'பேட்டரி மாற்றம்', 'Get estimate', 'மதிப்பீடு'),
+        ('port', 24, 'Charging port repair', 'சார்ஜிங் போர்ட் ரிப்பேர்', 'Get estimate', 'மதிப்பீடு'),
+        ('camera', 24, 'Camera repair', 'கேமரா ரிப்பேர்', 'Get estimate', 'மதிப்பீடு'),
+    ])
+    s4 = f'''<p class="eyebrow">{T('Content creator bundle', 'கன்டென்ட் கிரியேட்டர் பண்டில்')}</p>
+<h2 class="h1">{T('Reels starter kit, ', 'ரீல்ஸ் ஸ்டார்டர் கிட், ')}<em>{T('one bundle price.', 'ஒரே பண்டில் விலை.')}</em></h2>
+<p>{T('Tripod, ring light and wireless collar mic for reels, vlogs and live selling. Add a gimbal for smooth walking shots.', 'ரீல்ஸ், வ்லாக், லைவ் விற்பனைக்கு டிரைபாட், ரிங் லைட், வயர்லெஸ் காலர் மைக். நடைப் படப்பிடிப்புக்கு ஜிம்பலையும் சேர்க்கலாம்.')}</p>
+<div class="cta"><a class="btn fill big" href="creators.html#kits">{T('See creator kits', 'கிரியேட்டர் கிட்கள்')} <span aria-hidden="true">&rarr;</span></a><a class="btn wa" href="{wa('Hi AXESS, please share the bundle price for the Reels starter kit (tripod, ring light, wireless collar mic).')}" target="_blank" rel="noopener">{WAI}{T('Ask the bundle price', 'பண்டில் விலை கேளுங்கள்')}</a></div>'''
+    a4 = _hpcards([
+        ('tripod', 80, 'Tripod with phone holder', 'போன் ஹோல்டருடன் டிரைபாட்', 'In the kit', 'கிட்டில் உள்ளது'),
+        ('ring', 80, 'Ring light', 'ரிங் லைட்', 'In the kit', 'கிட்டில் உள்ளது'),
+        ('lav', 80, 'Wireless collar mic', 'வயர்லெஸ் காலர் மைக்', 'In the kit', 'கிட்டில் உள்ளது'),
+        ('gimbal', 80, 'Gimbal stabiliser', 'ஜிம்பல் ஸ்டெபிலைசர்', 'Add-on', 'கூடுதல்'),
+    ])
+    slides = [('Find accessories', s1, hero_art()), ('Offers', s2, a2), ('Phone repair', s3, a3), ('Content creator bundle', s4, a4)]
+    n = len(slides)
+    body = ''.join(slide(i + 1, n, lab, c, a, on=(i == 0)) for i, (lab, c, a) in enumerate(slides))
+    dots = ''.join(f'<button type="button" aria-label="Slide {i + 1}: {lab}" aria-current="{"true" if i == 0 else "false"}"></button>' for i, (lab, _, _) in enumerate(slides))
+    ctrl = (f'<div class="wrap hctrl"><button type="button" class="hs-btn hs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>'
+            f'<div class="hdots">{dots}</div>'
+            f'<button type="button" class="hs-btn hs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>'
+            f'<button type="button" class="hs-btn hs-pause" aria-pressed="false" aria-label="Pause slideshow"><svg class="pa" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg><svg class="pl" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1 L13 7 L3 13 Z"/></svg></button></div>')
+    return f'<section class="hero2 hslider" role="region" aria-roledescription="carousel" aria-label="Featured">{body}{ctrl}</section>\n'
 
 
 def home_hero():

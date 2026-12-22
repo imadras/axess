@@ -110,6 +110,34 @@
     play();
   }
 
+  /* hero slideshow */
+  var hs = $('.hslider');
+  if (hs) {
+    var hsl = $$('.hslide', hs), hd = $$('.hdots button', hs), hp = $('.hs-pause', hs);
+    var hi = 0, ht = null, hUser = reduce, hHold = false;
+    function hgo(i) {
+      hi = (i + hsl.length) % hsl.length;
+      hsl.forEach(function (s, k) { var on = k === hi; s.classList.toggle('on', on); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+      hd.forEach(function (b, k) { b.setAttribute('aria-current', k === hi ? 'true' : 'false'); });
+    }
+    function hstop() { if (ht) { clearInterval(ht); ht = null; } }
+    function hplay() { hstop(); if (!hUser && !hHold && !document.hidden) ht = setInterval(function () { hgo(hi + 1); }, 6500); }
+    $('.hs-prev', hs).addEventListener('click', function () { hgo(hi - 1); hplay(); });
+    $('.hs-next', hs).addEventListener('click', function () { hgo(hi + 1); hplay(); });
+    hd.forEach(function (b, k) { b.addEventListener('click', function () { hgo(k); hplay(); }); });
+    function hmark() { hp.setAttribute('aria-pressed', String(hUser)); hp.setAttribute('aria-label', hUser ? 'Play slideshow' : 'Pause slideshow'); }
+    hp.addEventListener('click', function () { hUser = !hUser; hmark(); hplay(); });
+    hs.addEventListener('mouseenter', function () { hHold = true; hstop(); });
+    hs.addEventListener('mouseleave', function () { hHold = false; hplay(); });
+    hs.addEventListener('focusin', function () { hHold = true; hstop(); });
+    hs.addEventListener('focusout', function () { hHold = false; hplay(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) hstop(); else hplay(); });
+    var hx = null;
+    hs.addEventListener('touchstart', function (e) { hx = e.touches[0].clientX; }, { passive: true });
+    hs.addEventListener('touchend', function (e) { if (hx === null) return; var dx = e.changedTouches[0].clientX - hx; if (Math.abs(dx) > 50) { hgo(hi + (dx < 0 ? 1 : -1)); hplay(); } hx = null; });
+    hmark(); hgo(0); hplay();
+  }
+
   /* shop filter */
   var grid = $('#grid');
   if (grid) {
