@@ -155,7 +155,7 @@
     iqoo: [WM + 'a/aa/IQOO_logo.svg'], oppo: ['img/brands/logo/oppo.svg'], realme: ['img/brands/logo/realme.svg'],
     redmi: ['img/brands/logo/redmi.svg'], xiaomi: [WM + 'a/ae/Xiaomi_logo_%282021-%29.svg'], poco: ['img/brands/logo/poco.svg'],
     oneplus: ['img/brands/logo/oneplus.webp'], motorola: ['img/brands/logo/motorola.svg'], nothing: ['img/brands/logo/nothing.svg'],
-    google: ['img/brands/logo/google.webp', 'Pixel'], infinix: ['img/brands/logo/infinix.svg'], tecno: ['img/brands/logo/tecno.svg'],
+    google: ['img/brands/logo/google.webp'], infinix: ['img/brands/logo/infinix.svg'], tecno: ['img/brands/logo/tecno.svg'],
     lava: [WT + 'c/c7/LAVAMOBILE.jpg/500px-LAVAMOBILE.jpg'], itel: [WM + '0/0e/Itel_Mobile_logo_2023.svg'],
     hmd: [WM + '4/4a/HMD_Global_logo.svg'], aiplus: ['img/brands/logo/aiplus.webp']
   };
