@@ -22,9 +22,11 @@
   var BR = {}, BORDER = {};
   D.BRANDS.forEach(function (b, i) { BR[b[0]] = b[1]; BORDER[b[0]] = i; });
   var byId = {}, list = [];
-  D.PHONES.forEach(function (r) {
+  var nPh = D.PHONES.length;
+  D.PHONES.concat(D.MORE || []).forEach(function (r, i) {
     var img = r[7] || '';
-    var p = { b: r[0], n: r[1], y: r[2], id: r[3], p: r[4], w: r[5], f: r[6] || '', cr: r[8] || '', tm: true };
+    /* tm: Tamil Mobiles has a spec page for it (not for the hand-kept MORE list) */
+    var p = { b: r[0], n: r[1], y: r[2], id: r[3], p: r[4], w: r[5], f: r[6] || '', cr: r[8] || '', tm: i < nPh };
     p.img = img === 'own' ? 'img/phones/own/' + p.id + '.webp' : img === '-' ? '' : img || 'img/phones/' + p.id + '.webp';
     byId[p.id] = p;
   });
@@ -60,8 +62,10 @@
     });
     return neg ? !ok : ok;
   }
+  var NOCASE = D.NOCASE || [];
   function fits(p, a) {
     if (p.no && p.no.indexOf(a.id) > -1) return false;
+    if (a.g === 'case' && NOCASE.indexOf(p.b) > -1) return false;
     if (p.x && p.x.indexOf(a.id) > -1) return true;
     return (a.fit || '').split(/\s+/).filter(Boolean).every(function (t) { return has(p, t); });
   }
@@ -157,7 +161,7 @@
     oneplus: ['img/brands/logo/oneplus.webp'], motorola: ['img/brands/logo/motorola.svg'], nothing: ['img/brands/logo/nothing.svg'],
     google: ['img/brands/logo/google.webp'], infinix: ['img/brands/logo/infinix.svg'], tecno: ['img/brands/logo/tecno.svg'],
     lava: [WT + 'c/c7/LAVAMOBILE.jpg/500px-LAVAMOBILE.jpg'], itel: [WM + '0/0e/Itel_Mobile_logo_2023.svg'],
-    hmd: [WM + '4/4a/HMD_Global_logo.svg'], aiplus: ['img/brands/logo/aiplus.webp']
+    hmd: [WM + '4/4a/HMD_Global_logo.svg'], aiplus: ['img/brands/logo/aiplus.webp'], lenovo: ['img/brands/logo/lenovo.svg']
   };
   function chip(id, label, n, on) {
     var lg = LOGO[id], inner = tx(label);
