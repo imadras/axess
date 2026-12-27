@@ -44,7 +44,7 @@ a{color:inherit}
 @media (max-width:1280px){.brand small.tag{display:none}}
 @media (max-width:1180px){.top .call{display:none}}
 .top .wrap{max-width:1400px}
-@media (max-width:1000px){
+@media (max-width:1100px){
  .menu{display:grid}
  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px 16px}
  .nav.open{display:flex}
@@ -590,5 +590,4 @@ a{color:inherit}
 .xmb .xq{font-weight:600;font-size:14px}
 .xmb .xs{font-size:12px;color:var(--muted)}
 .nav a.navxm{display:none}
-@media (max-width:1100px) and (min-width:1001px){.nav a{padding:10px 8px;font-size:14.5px}}
 @media (max-width:620px){.xmb{display:none}.nav a.navxm{display:block;color:var(--accent);font-weight:600;border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding-top:16px}}
