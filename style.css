@@ -627,5 +627,6 @@ a.chip:hover{border-color:var(--accent)}
  .pfc{justify-content:center;padding:6px 8px;min-width:0;white-space:normal;text-align:center;font-size:13.5px;line-height:1.15}
  .pfc.lg{padding:6px 8px;gap:6px}
  .pflg{max-width:64px}
+ .pflg.pflg-micromax{max-width:84px;height:16px}
  .pfc small{font-size:11px}
 }
