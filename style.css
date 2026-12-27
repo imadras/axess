@@ -618,6 +618,7 @@ a.chip:hover{border-color:var(--accent)}
 /* Simple Icons logos sit in a square box: crop to the wordmark */
 .pflg-nokia,.pflg-honor,.pflg-asus{width:76px;height:20px;max-width:none;object-fit:cover}
 .pflg-jio{width:26px;height:26px}
+.pflg-sony{height:14px}
 
 /* brand buttons: all brands shown at once, wrapped, no side scrolling */
 .pfchips{flex-wrap:wrap;overflow:visible;padding:2px 0 12px}
