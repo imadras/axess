@@ -31,7 +31,7 @@
   (D.ADD || []).forEach(function (a) {
     var p = { b: a.b, n: a.n, y: a.y || 0, id: a.id, p: a.p || 'C', w: a.w || 0, f: a.f || '', cr: a.cr || '', on: a.on || '',
       x: a.x || [], no: a.no || [], tm: !!byId[a.id] && !/u/.test(a.f || '') };
-    p.img = a.img || (byId[a.id] && byId[a.id].img) || 'img/phones/' + a.id + '.webp';
+    p.img = a.img === '-' ? '' : a.img || (byId[a.id] && byId[a.id].img) || 'img/phones/' + a.id + '.webp';
     byId[a.id] = p;
   });
   for (var k in byId) list.push(byId[k]);

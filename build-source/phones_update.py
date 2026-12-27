@@ -5,7 +5,7 @@ Run from the AXESS site folder:
 
 What it does:
   1. reads every phone in the Tamil Mobiles library (node build-source/phones_dump.mjs),
-  2. keeps Android phones from 2019 and iPhones from 2017 (iPhone 8 / X) onwards,
+  2. keeps Android phones from 2017 and iPhones from 2014 (iPhone 6) onwards,
   3. makes a small photo for each one in img/phones/ (from the Tamil Mobiles site's own pictures),
   4. rewrites only the block between /*PHONES*/ and /*END PHONES*/ in phones.js,
      with flag n on every phone the maker still sells in India (Tamil Mobiles' sale status, checked on the makers' India pages).
@@ -22,7 +22,7 @@ from PIL import Image
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TM = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(SITE, '..', 'tamilmobiles-website'))
 XM = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(SITE, '..', 'xmobiles-website'))
-FROM_YEAR, FROM_YEAR_IPHONE = 2019, 2017
+FROM_YEAR, FROM_YEAR_IPHONE = 2017, 2014
 THUMB = 280
 
 dump = json.loads(subprocess.check_output(['node', os.path.join(SITE, 'build-source', 'phones_dump.mjs'), TM]))
@@ -38,7 +38,14 @@ def brand_of(x):
     return BRAND[x['key']]
 
 
+# budget phones from 2017-2018 that the library has no port for; all of these charge over micro-USB
+PORT_FIX = {i: 'M' for i in ('redmi-6a redmi-6 redmi-6-pro redmi-note-6-pro moto-c tecno-camon-i tecno-camon-i-air tecno-camon-i-sky '
+    'tecno-camon-i-click tecno-camon-i-twin tecno-camon-iace tecno-camon-isky-2 tecno-camon-iair2-plus tecno-camon-i2 tecno-camon-i2x '
+    'tecno-camon-iclick2 tecno-i3 tecno-i3-pro tecno-i5 tecno-i5-pro tecno-i7 lava-z50 itel-a44 itel-s42 itel-a45').split()}
+
+
 def port_of(x):
+    if x['id'] in PORT_FIX: return PORT_FIX[x['id']]
     p = x['port'].lower()
     if 'lightning' in p: return 'L'
     if 'micro' in p: return 'M'
