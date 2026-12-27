@@ -67,7 +67,7 @@ def build_catalogue():
         s = e((name + ' ' + CATS[c][0] + ' ' + d_en).lower())
         cards += (f'<article class="card" data-c="{c}" data-s="{s}"><div class="pic">{svg80(ic)}</div><div class="bd"><span class="cat">{T(CATS[c][0], CATS[c][1])}</span>'
                   f'<h3>{T(name, name_ta)}</h3><p>{T(d_en, d_ta)}</p>{btnwa("Hi AXESS, I need " + name + ". My phone model is: ", "Check price and stock", "விலை, ஸ்டாக் பார்க்க")}</div></article>')
-    b = pg('catalogue.html', 'Accessories Catalogue | Temp Glass, Cases, Chargers, Earphones | AXESS Perambalur',
+    b = pg('catalogue.html', 'Accessories Catalogue: Glass, Cases, Chargers | AXESS Perambalur',
            'Browse mobile accessories at AXESS Perambalur: tempered glass, cases, chargers, earphones, wireless headphones, car accessories, laptop and Mac accessories and watch straps. Check price and stock on WhatsApp.',
            'Catalogue page with category filter chips, a search box and a grid of accessory cards. Each card has a WhatsApp button. Categories: temp glass, cases, chargers, earphones, wireless headphones, car accessories, laptop PC and Mac accessories, watch straps. Dark blue design, English and Tamil.',
            'catalogue.html', jsonld_breadcrumb('catalogue.html', 'Catalogue'))
@@ -260,7 +260,7 @@ def guide_link_label(r):
 
 def build_guides():
     cards = ''.join(f'<a class="gcard" href="{g["slug"]}"><b>{T(*g["short"])}</b><span>{T(*g["intro"])}</span></a>' for g in GUIDES)
-    b = pg('guides.html', 'Buying Guides | Tempered Glass, Chargers, Cases, Earphones, Car Gear | AXESS Perambalur',
+    b = pg('guides.html', 'Buying Guides: Glass, Chargers, Cases | AXESS Perambalur',
            'Simple buying guides from AXESS Perambalur: how to choose tempered glass, chargers and cables, phone cases, earphones and headphones, and car mobile holders.',
            'Hub page listing five buying guides for mobile accessories, each as a card with a short summary. Dark blue design, English and Tamil.',
            'guides.html', jsonld_breadcrumb('guides.html', 'Buying guides'))
@@ -293,6 +293,32 @@ def _unesc(s):
     return html.unescape(s)
 
 
+# Tamil page titles for pages whose heading is the same in both languages
+TA_TITLE = {'zenx.html': 'ZenX | எங்கள் சொந்த ஆக்சசரீஸ் | AXESS பெரம்பலூர்'}
+
+
+def _lastmods(paths):
+    """Date each page last changed, for sitemap.xml. Kept in build-source/lastmod.json (path: [hash, date])."""
+    import datetime
+    store = os.path.join(OUT, 'build-source', 'lastmod.json')
+    try:
+        old = json.load(open(store, encoding='utf-8'))
+    except Exception:
+        old = {}
+    today = datetime.date.today().isoformat()
+    new = {}
+    for p in paths:
+        fp = os.path.join(OUT, p)
+        if not os.path.exists(fp):
+            continue
+        body = re.sub(r'\?v=[0-9a-f]{8}', '', open(fp, encoding='utf-8').read())
+        h = hashlib.sha1(body.encode('utf-8')).hexdigest()[:16]
+        new[p] = [h, old[p][1] if p in old and old[p][0] == h else today]
+    os.makedirs(os.path.dirname(store), exist_ok=True)
+    json.dump(new, open(store, 'w', encoding='utf-8'), indent=0, sort_keys=True)
+    return {p: v[1] for p, v in new.items()}
+
+
 def _tamil_version(src, path):
     s = src
     # visible text
@@ -320,6 +346,10 @@ def _tamil_version(src, path):
     lead = re.search(r'</h1>\s*<p[^>]*>\s*<span[^>]*data-ta="([^"]*)"', s)
     if h1:
         title = h1.group(1).rstrip('.') + ' | AXESS பெரம்பலூர்'
+        s = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', s, count=1, flags=re.S)
+        s = re.sub(r'(<meta property="og:title" content=")[^"]*"', r'\g<1>' + title + '"', s)
+    if path in TA_TITLE:
+        title = TA_TITLE[path]
         s = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', s, count=1, flags=re.S)
         s = re.sub(r'(<meta property="og:title" content=")[^"]*"', r'\g<1>' + title + '"', s)
     if lead:
@@ -374,11 +404,12 @@ def finalize_languages():
         ta = ta.replace('</head>', alt + '</head>', 1)
         open(os.path.join(ta_dir, path), 'w', encoding='utf-8').write(ta)
     urls = ''
+    lm = _lastmods([x for p in PAGES for x in (p, 'ta/' + p)])
     for p in PAGES:
         u = SITE + ('' if p == 'index.html' else p)
         t = SITE + 'ta/' + p
-        for loc in (u, t):
-            urls += (f'<url><loc>{loc}</loc><xhtml:link rel="alternate" hreflang="en" href="{u}"/><xhtml:link rel="alternate" hreflang="ta" href="{t}"/></url>')
+        for loc, f in ((u, p), (t, 'ta/' + p)):
+            urls += (f'<url><loc>{loc}</loc><lastmod>{lm.get(f, "")}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{u}"/><xhtml:link rel="alternate" hreflang="ta" href="{t}"/></url>')
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n')
 

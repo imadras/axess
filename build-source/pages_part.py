@@ -350,7 +350,7 @@ def build_cases():
     for k, n, nt, d, dt in items:
         extra = f'<p class="tagline-mini">{T("Brandless", "பிராண்ட் இல்லாதது")}</p>'
         cards += pcard('case', n, d, dt, f'Hi AXESS, I need {n}. My phone model is: ', mock=phone_mock(k), extra=extra, name_ta=nt)
-    b = pg('cases.html', 'Plain Tempered Glass, Transparent, Smoke and Car Theme Cases | AXESS Perambalur',
+    b = pg('cases.html', 'Plain Glass, Clear and Smoke Cases | AXESS Perambalur',
            'Plain tempered glass, transparent case, smoke case and printed car theme case for your phone at AXESS Perambalur. Pick your model and check price and stock on WhatsApp.',
            'Mockup page for four brandless phone products: plain tempered glass, a transparent case, a smoke case and a printed case with a car theme. Each has a drawn illustration, a model picker link and a WhatsApp button. Dark copper design, English and Tamil.',
            'cases.html', jsonld_breadcrumb('cases.html', 'Cases and glass'))
@@ -389,7 +389,7 @@ def build_oem():
         chips = ''.join(f'<a class="oc" href="{wa("Hi AXESS, I need an OEM " + i.lower() + " for " + ("my phone brand: " if others else brand + ". Phone model: ") )}" target="_blank" rel="noopener">{T(i, OEM_TA[i])}</a>' for i in its)
         cards += (f'<article class="bcard"><div class="mono" aria-hidden="true">{brand[0]}</div><h3>{brand if not others else T("Other brands", "பிற பிராண்டுகள்")}</h3><p>{sub}</p>'
                   f'<div class="ocs">{chips}</div>{btnwa("Hi AXESS, please share OEM accessories stock for " + ("my phone brand: " if others else brand + ". Phone model: "), "Ask for OEM stock", "OEM ஸ்டாக் கேளுங்கள்")}</article>')
-    b = pg('oem-accessories.html', 'OEM Accessories in Perambalur | Samsung, Apple, OPPO, Vivo, Google, Realme, Redmi | AXESS',
+    b = pg('oem-accessories.html', 'Original (OEM) Phone Accessories in Perambalur | AXESS',
            'Brand OEM chargers, cables and earphones for Samsung, Apple, OPPO, Vivo, Google, Realme, Redmi and other phones at AXESS Perambalur. Ask for stock on WhatsApp.',
            'OEM accessories page with one card per phone brand (Samsung, Apple, OPPO, Vivo, Google, Realme, Redmi and others), each with charger, cable and earphones links that open WhatsApp. Dark copper design, English and Tamil.',
            'oem-accessories.html', jsonld_breadcrumb('oem-accessories.html', 'OEM accessories'))

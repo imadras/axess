@@ -22,6 +22,13 @@ Host it on GitHub Pages. The `CNAME` file points it at axess.in.
 - "Want this phone?": a small button to XMOBILES. Phones in `XMOBILES.pages` in `phones.js` that XMOBILES still lists on its Mobiles page and marks In Stock open their page on www.xmobiles.in, even if the maker has stopped selling them; the button goes once XMOBILES sells out, marks them out of stock or removes the listing. Other phones the maker still sells new in India (flag `n`, from Tamil Mobiles' sale status, src/status.mjs) and coming-soon phones open a WhatsApp chat with XMOBILES. Other discontinued phones get no button.
 - Stock: nothing is marked yet, so every item shows "Ask for stock". Mark items in `STOCK` in `phones.js`.
 
+## Phone pages (for Google)
+- The finder works inside the page, so Google cannot see its phones. `build-source/phonepages_part.py` also makes one plain page per phone that is still on sale (flag `n`) or that XMOBILES still lists in stock: `<id>-accessories.html` in English and `ta/<id>-accessories.html` in Tamil (about 246 today). Each has the phone's photo, facts, the accessories that fit it (same rules as the finder), WhatsApp buttons, a short Q and A, and links to more phones of the brand.
+- models.html lists every phone page under "Accessories by phone", and sitemap.xml includes them all.
+- The build reads phones.js and finder.js with `node`, so node must be installed.
+- A phone that loses flag `n` (and is not in stock at XMOBILES) loses its page on the next build.
+- `build-source/lastmod.json` remembers when each page last changed, for the dates in sitemap.xml. Keep it in the repo.
+
 ## Before every publish
 1. Pull the latest imadras/tamilmobiles-website and imadras/xmobiles-website next to this folder.
 2. Run `python3 build-source/phones_update.py ../tamilmobiles-website ../xmobiles-website`. It refreshes the phone list, which phones the makers still sell, and which XMOBILES phones are still listed and in stock, so a discontinued phone loses the "Want this phone?" button once XMOBILES no longer has it. Read what it prints: it names each XMOBILES page that is removed, unlisted or not In Stock.

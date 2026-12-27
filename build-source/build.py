@@ -304,7 +304,8 @@ def jsonld_home():
         "address": {"@type": "PostalAddress", "streetAddress": "Shop No 16-17, First Floor, New Municipal Building, New Bus Stand (opposite Vallalar Hotel)",
                     "addressLocality": "Perambalur", "addressRegion": "Tamil Nadu", "postalCode": "621212", "addressCountry": "IN"},
         "areaServed": {"@type": "City", "name": "Perambalur"}, "currenciesAccepted": "INR", "paymentAccepted": "Cash, UPI",
-        "hasMap": MAPS,
+        "hasMap": MAPS, "sameAs": [INSTA, YT, MAPS],
+        "geo": {"@type": "GeoCoordinates", "latitude": 11.2353358, "longitude": 78.881587},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                                        "opens": "09:30", "closes": "21:30"}],
@@ -654,6 +655,9 @@ def build_404():
 <div class="cta"><a class="btn fill" href="index.html">{T('Go to home', 'முகப்புக்கு செல்ல')}</a><a class="btn wa" href="{wa('Hi AXESS, I have an enquiry.')}" target="_blank" rel="noopener">{WAI}WhatsApp</a></div></div></section>
 '''
     b += footer()
+    # keep the "not found" page out of Google
+    b = b.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
+    b = b.replace(f'<link rel="canonical" href="{SITE}404.html">\n', '')
     write('404.html', b)
 
 
@@ -670,5 +674,6 @@ def build_misc():
 exec(open(os.path.join(OUT, 'models_part.py'), encoding='utf-8').read())
 exec(open(os.path.join(OUT, 'pages_part.py'), encoding='utf-8').read())
 exec(open(os.path.join(OUT, 'extra_part.py'), encoding='utf-8').read())
-build_index(); build_models(); build_zenx(); build_services(); build_why(); build_contact(); build_quote(); build_sitemap_page(); build_404(); build_return(); build_creators(); build_cases(); build_oem(); build_seo(); build_catalogue(); build_guides(); build_misc(); finalize_languages()
+exec(open(os.path.join(OUT, 'phonepages_part.py'), encoding='utf-8').read())
+build_phone_pages(); build_index(); build_models(); build_zenx(); build_services(); build_why(); build_contact(); build_quote(); build_sitemap_page(); build_404(); build_return(); build_creators(); build_cases(); build_oem(); build_seo(); build_catalogue(); build_guides(); build_misc(); finalize_languages()
 print('built')

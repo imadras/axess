@@ -48,5 +48,6 @@ def build_models():
                'Search your model or pick your brand. We show what fits, then you check price and stock on WhatsApp.',
                'மாடலைத் தேடுங்கள் அல்லது பிராண்டைத் தேர்ந்தெடுங்கள். எது பொருந்தும் என்று காட்டுவோம், பிறகு விலை, ஸ்டாக்கை வாட்ஸ்அப்பில் பாருங்கள்.')
     b += finder_block() + finder_scripts()
+    b += phone_index_block()
     b += footer(True)
     write('models.html', b)
