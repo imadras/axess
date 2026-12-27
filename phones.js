@@ -79,13 +79,16 @@ ACC: [
   {id: "otg", g: "more", i: "otg", fit: "C", n: ["Type-C pen drive and OTG", "Type-C பென் டிரைவ், OTG"], d: ["Move photos and videos without a computer.", "கணினி இல்லாமல் போட்டோ, வீடியோ மாற்றலாம்."]}
 ],
 
-/* "Want this phone?" button, which leads to XMOBILES, our phone shop. It shows only on phones still sold new in India
-   (flag n, refreshed by phones_update.py from Tamil Mobiles' sale status: run it before every publish), on coming-soon phones,
-   and on phones XMOBILES has a page for. A phone listed in pages opens its own page on www.xmobiles.in; the others open a
-   WhatsApp chat with XMOBILES about that model. Discontinued phones get no button.
+/* "Want this phone?" button, which leads to XMOBILES, our phone shop.
+   - Phones in pages that XMOBILES still lists and marks In Stock (live, written by phones_update.py) open their page on www.xmobiles.in.
+     This keeps the button on a discontinued phone until XMOBILES sells out, marks it out of stock or removes the listing.
+   - Other phones still sold new in India (flag n) and coming-soon phones open a WhatsApp chat with XMOBILES about that model.
+   - Discontinued phones that XMOBILES doesn't have in stock get no button.
+   Run phones_update.py before every publish: it refreshes flag n and live.
    To add a phone: "its id here": "its page name on xmobiles.in". */
 XMOBILES: {
   site: "https://www.xmobiles.in/", wa: "918098844447",
+  /*XM*/ checked: "2026-12-27", live: ["hot-70-pro", "infinix-smart-20", "iphone-15", "iphone-16", "iphone-17", "moto-g06-power", "moto-g37", "moto-g37-power", "moto-g77-power", "nothing-phone-4a", "nothing-phone-4b", "oppo-a6", "oppo-a6c", "oppo-a6s", "oppo-a6x-5g", "oppo-k14x", "pixel-10a", "poco-c81", "poco-c85", "poco-c85x", "realme-c100i", "realme-c83", "redmi-a7", "tecno-spark-go-3", "vivo-y05", "vivo-y11", "vivo-y21"], /*END XM*/
   pages: {
     "iphone-15": "iphone-15", "iphone-16": "iphone-16", "iphone-17": "iphone-17", "pixel-10a": "pixel-10a",
     "nothing-phone-4a": "nothing-4a", "nothing-phone-4b": "nothing-4b-5g",

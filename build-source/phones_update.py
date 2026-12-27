@@ -1,7 +1,7 @@
 """Refresh the phone list in phones.js from the Tamil Mobiles phone library.
 
 Run from the AXESS site folder:
-    python3 build-source/phones_update.py /path/to/tamilmobiles-website
+    python3 build-source/phones_update.py /path/to/tamilmobiles-website [/path/to/xmobiles-website]
 
 What it does:
   1. reads every phone in the Tamil Mobiles library (node build-source/phones_dump.mjs),
@@ -9,7 +9,10 @@ What it does:
   3. makes a small photo for each one in img/phones/ (from the Tamil Mobiles site's own pictures),
   4. rewrites only the block between /*PHONES*/ and /*END PHONES*/ in phones.js,
      with flag n on every phone the maker still sells in India (Tamil Mobiles' sale status, checked on the makers' India pages).
-Run it again just before each publish, so discontinued phones lose the "Want this phone?" button.
+  5. reads the XMOBILES site (imadras/xmobiles-website, main branch = what is live on www.xmobiles.in) and writes, between
+     /*XM*/ and /*END XM*/, which of the phones in XMOBILES.pages are still listed (linked from its Mobiles page) and
+     marked In Stock. A discontinued phone keeps its "Want this phone?" button only while XMOBILES lists it in stock.
+Run it again just before each publish (after pulling both repos), so discontinued phones lose the button.
 Everything else in phones.js (accessories, stock, phones you added by hand) stays as you wrote it.
 A photo you put yourself in img/phones/own/<id>.webp wins over the Tamil Mobiles one.
 """
@@ -18,6 +21,7 @@ from PIL import Image
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TM = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(SITE, '..', 'tamilmobiles-website'))
+XM = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(SITE, '..', 'xmobiles-website'))
 FROM_YEAR, FROM_YEAR_IPHONE = 2019, 2017
 THUMB = 280
 
@@ -116,6 +120,27 @@ path = os.path.join(SITE, 'phones.js')
 js = open(path, encoding='utf-8').read()
 js = re.sub(r'/\*PHONES\*/.*?/\*END PHONES\*/', lambda m: block, js, flags=re.S)
 open(path, 'w', encoding='utf-8').write(js)
+# XMOBILES: which of its phone pages are still listed and in stock
+xm = re.search(r'pages:\s*\{(.*?)\}', js, re.S)
+pages = dict(re.findall(r'"([a-z0-9-]+)":\s*"([a-z0-9-]+)"', xm.group(1))) if xm else {}
+live, why = [], {}
+if os.path.isdir(XM) and pages:
+    listing = open(os.path.join(XM, 'mobiles.html'), encoding='utf-8').read()
+    for pid, pg in pages.items():
+        f = os.path.join(XM, pg + '.html')
+        if not os.path.exists(f): why[pid] = 'page removed'; continue
+        if not re.search(r'href="/?' + re.escape(pg) + r'(\.html)?"', listing): why[pid] = 'not listed on the Mobiles page'; continue
+        pills = re.findall(r'class="stock-pill[^"]*">([^<]*)', open(f, encoding='utf-8').read())
+        if not any(re.search(r'in stock', t, re.I) for t in pills): why[pid] = 'not marked In Stock'; continue
+        live.append(pid)
+    import datetime
+    xmblock = '/*XM*/ checked: "%s", live: %s, /*END XM*/' % (datetime.date.today().isoformat(), json.dumps(sorted(live)))
+    js = re.sub(r'/\*XM\*/.*?/\*END XM\*/', lambda m: xmblock, js, flags=re.S)
+    open(path, 'w', encoding='utf-8').write(js)
+    print(len(live), 'of', len(pages), 'XMOBILES phone pages listed and in stock')
+    for pid, w in why.items(): print('  XMOBILES', pages[pid] + ':', w)
+else:
+    print('XMOBILES site not found at', XM, '- XMOBILES stock not checked (button falls back to on-sale phones only)')
 onsale = sum(1 for r in rows if 'n' in r[6])
 print(onsale, 'still on sale in India,', len(rows) - onsale, 'stopped (no "Want this phone?" button)')
 xm = re.search(r'pages:\s*\{(.*?)\}', js, re.S)
@@ -124,7 +149,7 @@ if xm:
     byid = {r[3]: r for r in rows}
     for i in ids:
         if i in byid and 'n' not in byid[i][6]:
-            print('  note: XMOBILES lists', byid[i][1], 'but the maker no longer sells it new; its button still shows because XMOBILES has a page for it')
+            print('  note:', byid[i][1], 'is discontinued by the maker; its button shows only while XMOBILES lists it in stock:', 'yes' if i in live else 'no')
         if i not in byid:
             print('  note: XMOBILES page for', i, 'matches no phone in the list')
 print(len(rows), 'phones;', sum(1 for r in rows if len(r) > 7 and r[7].startswith('http')), 'photos load from the brand site')
