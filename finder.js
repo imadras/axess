@@ -176,6 +176,15 @@
     }
   }
 
+  /* small "Want this phone?" link to XMOBILES (settings in phones.js) */
+  function buy(p) {
+    var X = D.XMOBILES; if (!X) return '';
+    var pg = X.pages && X.pages[p.id], href;
+    if (pg) href = X.site + pg;
+    else if (p.soon || p.y >= X.fromYear) href = 'https://wa.me/' + X.wa + '?text=' + encodeURIComponent('Hi XMOBILES, I want to buy the ' + p.label + '. Is it available? Please share the price.');
+    else return '';
+    return '<a class="pfbuy" href="' + at(href) + '" target="_blank" rel="noopener">' + (TA ? 'இந்த போன் வேண்டுமா? XMOBILES-இல் வாங்கலாம்' : 'Want this phone? Buy it at XMOBILES') + ' ↗</a>';
+  }
   function fact(t) { return '<span class="badge">' + tx(t) + '</span>'; }
   function drawResult() {
     var p = st.phone;
@@ -195,7 +204,7 @@
       '<h2 class="s" id="pfrh" tabindex="-1">' + (TA ? tx(p.label) + ' க்கான ஆக்சசரீஸ்' : 'Accessories for ' + tx(p.label)) + '</h2>' +
       (p.soon ? '<p class="pfsoon">' + (TA ? 'விரைவில் வருகிறது' + (p.on ? ' (' + when(p.on) + ')' : '') + '. இப்போதே முன்பதிவு செய்யுங்கள்; ஸ்டாக் வந்ததும் சொல்கிறோம்.'
         : 'Coming soon' + (p.on ? ' (' + when(p.on) + ')' : '') + '. Pre-order now and we tell you when the stock arrives.') + '</p>' : '') +
-      '<div class="badges">' + facts.join('') + '</div>' + specs +
+      '<div class="badges">' + facts.join('') + '</div>' + specs + buy(p) +
       '<div class="cta"><a class="btn wa" href="' + at(wa(allMsg)) + '" target="_blank" rel="noopener">' + WAI +
       (p.soon ? (TA ? 'முன்பதிவு செய்ய' : 'Pre-order on WhatsApp') : (TA ? 'எல்லாவற்றின் விலையும் கேட்க' : 'Ask prices for all')) + '</a></div></div></div>';
     h += '<p class="hint">' + (TA ? 'உங்களுக்கு வேண்டியவற்றை "பட்டியலில் சேர்" அழுத்தி, ஒரே வாட்ஸ்அப் மெசேஜில் அனுப்புங்கள். பொருத்தம், விலை, ஸ்டாக்கை வாட்ஸ்அப்பில் உறுதி செய்வோம்.'

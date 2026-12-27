@@ -79,6 +79,23 @@ ACC: [
   {id: "otg", g: "more", i: "otg", fit: "C", n: ["Type-C pen drive and OTG", "Type-C பென் டிரைவ், OTG"], d: ["Move photos and videos without a computer.", "கணினி இல்லாமல் போட்டோ, வீடியோ மாற்றலாம்."]}
 ],
 
+/* "Want this phone?" button, which leads to XMOBILES, our phone shop. A phone listed in pages opens its own page on www.xmobiles.in.
+   Other phones launched in fromYear or later, and coming-soon phones, open a WhatsApp chat with XMOBILES about that model.
+   Older phones get no button. To add a phone: "its id here": "its page name on xmobiles.in". */
+XMOBILES: {
+  site: "https://www.xmobiles.in/", wa: "918098844447", fromYear: 2025,
+  pages: {
+    "iphone-15": "iphone-15", "iphone-16": "iphone-16", "iphone-17": "iphone-17", "pixel-10a": "pixel-10a",
+    "nothing-phone-4a": "nothing-4a", "nothing-phone-4b": "nothing-4b-5g",
+    "moto-g06-power": "moto-g06-power-4g", "moto-g37": "moto-g37-5g", "moto-g37-power": "moto-g37-power-5g", "moto-g77-power": "moto-g77-power-5g",
+    "oppo-a6": "oppo-a6-5g", "oppo-a6c": "oppo-a6c-4g", "oppo-a6s": "oppo-a6s-5g", "oppo-a6x-5g": "oppo-a6x-5g", "oppo-k14x": "oppo-k14x-5g",
+    "poco-c81": "poco-c81-4g", "poco-c85": "poco-c85-5g", "poco-c85x": "poco-c85x-5g",
+    "realme-c100i": "realme-c100-i", "realme-c83": "realme-c83-5g", "redmi-a7": "redmi-a7",
+    "hot-70-pro": "infinix-hot-70-pro-5g", "infinix-smart-20": "infinix-smart-20", "tecno-spark-go-3": "tecno-spark-go-3",
+    "vivo-y05": "vivo-y05-4g", "vivo-y11": "vivo-y11-5g", "vivo-y21": "vivo-y21-5g"
+  }
+},
+
 STOCK: {
   /* Nothing marked yet. Example:  "glass-clear": "in",  "iphone-16 glass-privacy": "in",  "iphone-16 case-flip": "out" */
 },
