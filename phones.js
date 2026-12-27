@@ -123,11 +123,11 @@ ADD: [
 MORE: [
 /* brands that the Tamil Mobiles library does not cover, kept here by hand (Dec 2026).
    AXESS stocks no cases for these brands (NOCASE). Port "?" means we could not confirm it; the cable card then asks. Photos: brand images from hmd.com, honor.com and asus.com, linked from there. */
-["nokia", "Nokia 2", 2017, "nokia-2", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/d69e0407e245a13d692cafcd67bdd8a6ed59db85-1024x550.jpg?h=560&fm=webp&q=80", "HMD Global"],
+["nokia", "Nokia 2", 2017, "nokia-2", "M", 0, "js", "-"],
 ["nokia", "Nokia 3", 2017, "nokia-3", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/ad23f05067ee3d682b85fb28df3c0e5864cc9852-400x700.png?h=560&fm=webp&q=80", "HMD Global"],
 ["nokia", "Nokia 5", 2017, "nokia-5", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/194a995c3090bdde6c9bbeff62dc44de2840ef93-436x1135.png?h=560&fm=webp&q=80", "HMD Global"],
 ["nokia", "Nokia 6", 2017, "nokia-6", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/83cdf1995683637e921dd5669f35eaafe3b629a3-492x1135.png?h=560&fm=webp&q=80", "HMD Global"],
-["nokia", "Nokia 8", 2017, "nokia-8", "C", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/3d9cbd6dc892517757f580f7e620fe4fc71b4eec-1024x550.jpg?h=560&fm=webp&q=80", "HMD Global"],
+["nokia", "Nokia 8", 2017, "nokia-8", "C", 0, "js", "-"],
 ["nokia", "Nokia 1", 2018, "nokia-1", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/50b1fa3da04d65a8791ef3238c56142bae6f236b-510x1005.png?h=560&fm=webp&q=80", "HMD Global"],
 ["nokia", "Nokia 2.1", 2018, "nokia-2-1", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/141cdbf8ab8da6a95a2c7bf122389a2ea7256055-511x1005.png?h=560&fm=webp&q=80", "HMD Global"],
 ["nokia", "Nokia 3.1", 2018, "nokia-3-1", "M", 0, "js", "https://www.hmd.com/cdn/images/nsyec4mj/production/5ea266339c585cac7939a19781e82653c79955ea-476x1005.png?h=560&fm=webp&q=80", "HMD Global"],
@@ -193,7 +193,7 @@ MORE: [
 ["honor", "Honor 9A", 2020, "honor-9a", "M", 0, "js", "-"],
 ["honor", "Honor 9S", 2020, "honor-9s", "M", 0, "js", "-"],
 ["honor", "Honor 90", 2023, "honor-90", "C", 0, "", "https://www-file.honor.com/content/dam/honor/ph/products/smartphone/honor-90/specs/honor-90-black-back.png", "HONOR"],
-["honor", "Honor X9b", 2024, "honor-x9b", "C", 0, "", "https://www.honor.com/content/dam/honor/ph/product-list/smartphone/honor-x9b/honor-x9b-fx.png", "HONOR"],
+["honor", "Honor X9b", 2024, "honor-x9b", "C", 0, "", "https://www-file.honor.com/content/dam/honor/ph/specs/smartphone/honor-x9b/honor-x9b-spec-black.png", "HONOR"],
 ["honor", "Honor 200", 2024, "honor-200", "C", 0, "", "https://www.honor.com/content/dam/honor/sg/product-list/smartphone/honor-200/honor-200-white-list.png", "HONOR"],
 ["honor", "Honor 200 Pro", 2024, "honor-200-pro", "C", 0, "", "https://www-file.honor.com/content/dam/honor/ph/specs/smartphone/honor-200-pro/honor-200-pro-black-spec.png", "HONOR"],
 ["honor", "Honor Magic6 Pro", 2024, "honor-magic6-pro", "C", 0, "q", "https://www-file.honor.com/content/dam/honor/ph/specs/smartphone/honor-magic6-pro/honor-magic6-pro-green-spec.png", "HONOR"],
@@ -203,7 +203,7 @@ MORE: [
 ["asus", "Asus ZenFone 3S Max", 2017, "asus-zenfone-3s-max", "M", 0, "js", "-"],
 ["asus", "Asus ZenFone 4 Selfie", 2017, "asus-zenfone-4-selfie", "M", 0, "js", "-"],
 ["asus", "Asus ZenFone 4 Selfie Pro", 2017, "asus-zenfone-4-selfie-pro", "M", 0, "js", "-"],
-["asus", "Asus ZenFone Max Pro M1", 2018, "asus-zenfone-max-pro-m1", "M", 0, "js", "https://www.asus.com/media/global/gallery/feouH647Lvuouthd_setting_xxx_0_90_end_2000.png", "ASUS"],
+["asus", "Asus ZenFone Max Pro M1", 2018, "asus-zenfone-max-pro-m1", "M", 0, "js", "-"],
 ["asus", "Asus ZenFone Lite L1", 2018, "asus-zenfone-lite-l1", "M", 0, "js", "-"],
 ["asus", "Asus ZenFone Max M1", 2018, "asus-zenfone-max-m1", "M", 0, "js", "-"],
 ["asus", "Asus ZenFone 5Z", 2018, "asus-zenfone-5z", "C", 0, "js", "-"],

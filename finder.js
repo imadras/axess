@@ -152,7 +152,7 @@
     });
   }
   /* brand logos: own files in img/brands/logo (from XMOBILES and AXESS), the rest are Wikimedia Commons files,
-     the same ones tamilmobiles.com shows, and Simple Icons (SI) for Nokia, Honor, Asus, Sony and Jio. [src, extra word shown after the logo] */
+     the same ones tamilmobiles.com shows, and Simple Icons (SI) for Nokia, Honor, Asus and Jio. [src, extra word shown after the logo] */
   var SI = 'https://cdn.simpleicons.org/';
   var WM = 'https://upload.wikimedia.org/wikipedia/commons/', WT = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
   var LOGO = {
@@ -163,7 +163,7 @@
     google: ['img/brands/logo/google.webp'], infinix: ['img/brands/logo/infinix.svg'], tecno: ['img/brands/logo/tecno.svg'],
     lava: [WT + 'c/c7/LAVAMOBILE.jpg/500px-LAVAMOBILE.jpg'], itel: [WM + '0/0e/Itel_Mobile_logo_2023.svg'],
     hmd: [WM + '4/4a/HMD_Global_logo.svg'], aiplus: ['img/brands/logo/aiplus.webp'], lenovo: ['img/brands/logo/lenovo.svg'],
-    nokia: [SI + 'nokia'], honor: [SI + 'honor'], asus: [SI + 'asus'], sony: [SI + 'sony'], jio: [SI + 'jio']
+    nokia: [SI + 'nokia'], honor: [SI + 'honor'], asus: [SI + 'asus'], jio: [SI + 'jio']
   };
   function chip(id, label, n, on) {
     var lg = LOGO[id], inner = tx(label);

@@ -616,7 +616,7 @@ a.chip:hover{border-color:var(--accent)}
 .pflg-poco,.pflg-aiplus,.pflg-itel,.pflg-lava,.pflg-xiaomi{height:22px}
 .pflg-samsung,.pflg-motorola,.pflg-infinix{height:15px}
 /* Simple Icons logos sit in a square box: crop to the wordmark */
-.pflg-nokia,.pflg-honor,.pflg-asus,.pflg-sony{width:76px;height:20px;max-width:none;object-fit:cover}
+.pflg-nokia,.pflg-honor,.pflg-asus{width:76px;height:20px;max-width:none;object-fit:cover}
 .pflg-jio{width:26px;height:26px}
 
 /* brand buttons: all brands shown at once, wrapped, no side scrolling */
