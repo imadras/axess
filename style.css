@@ -601,3 +601,6 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 a.chip:hover{border-color:var(--accent)}
 .pprel .more{margin-top:16px}
 .pprel .more a{color:var(--accent);font-weight:600}
+/* Tamil header on wide laptop screens (1281-1600px): the longer Tamil words did not fit beside the logo tagline */
+@media (max-width:1600px){html[lang="ta"] .brand small.tag{display:none}}
+@media (max-width:1500px) and (min-width:1281px){html[lang="ta"] .nav a{padding:10px 8px;font-size:14.5px}html[lang="ta"] .top .bar{gap:8px}}
