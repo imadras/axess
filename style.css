@@ -604,3 +604,14 @@ a.chip:hover{border-color:var(--accent)}
 /* Tamil header on wide laptop screens (1281-1600px): the longer Tamil words did not fit beside the logo tagline */
 @media (max-width:1600px){html[lang="ta"] .brand small.tag{display:none}}
 @media (max-width:1500px) and (min-width:1281px){html[lang="ta"] .nav a{padding:10px 8px;font-size:14.5px}html[lang="ta"] .top .bar{gap:8px}}
+
+/* brand logos in the phone finder chips: logos are made for white, so these chips stay white in dark mode too */
+.pfc.lg{background:#fff;color:#101828;border-color:#d0d5dd;padding:6px 14px;gap:8px}
+.pfc.lg small{color:#667085}
+.pfc.lg span{font-weight:600;font-size:15px}
+.pfc.lg[aria-pressed="true"]{background:#fff;color:#101828;border-color:var(--fill);box-shadow:0 0 0 2px var(--fill) inset}
+.pfc.lg[aria-pressed="true"] small{color:var(--fill);opacity:1}
+.pflg{display:block;height:18px;width:auto;max-width:96px;object-fit:contain}
+.pflg-apple{height:20px}
+.pflg-poco,.pflg-aiplus,.pflg-itel,.pflg-lava,.pflg-xiaomi{height:22px}
+.pflg-samsung,.pflg-motorola,.pflg-infinix{height:15px}

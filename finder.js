@@ -147,8 +147,23 @@
       return toks.every(function (t) { return p.hay.indexOf(t) > -1 || p.sq.indexOf(squash(t)) > -1; });
     });
   }
+  /* brand logos: own files in img/brands/logo (from XMOBILES and AXESS), the rest are Wikimedia Commons files,
+     the same ones tamilmobiles.com shows. [src, extra word shown after the logo] */
+  var WM = 'https://upload.wikimedia.org/wikipedia/commons/', WT = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  var LOGO = {
+    apple: ['img/brands/logo/apple.svg', 'iPhone'], samsung: ['img/brands/logo/samsung.svg'], vivo: ['img/brands/logo/vivo.svg'],
+    iqoo: [WM + 'a/aa/IQOO_logo.svg'], oppo: ['img/brands/logo/oppo.svg'], realme: ['img/brands/logo/realme.svg'],
+    redmi: ['img/brands/logo/redmi.svg'], xiaomi: [WM + 'a/ae/Xiaomi_logo_%282021-%29.svg'], poco: ['img/brands/logo/poco.svg'],
+    oneplus: ['img/brands/logo/oneplus.webp'], motorola: ['img/brands/logo/motorola.svg'], nothing: ['img/brands/logo/nothing.svg'],
+    google: ['img/brands/logo/google.webp', 'Pixel'], infinix: ['img/brands/logo/infinix.svg'], tecno: ['img/brands/logo/tecno.svg'],
+    lava: [WT + 'c/c7/LAVAMOBILE.jpg/500px-LAVAMOBILE.jpg'], itel: [WM + '0/0e/Itel_Mobile_logo_2023.svg'],
+    hmd: [WM + '4/4a/HMD_Global_logo.svg'], aiplus: ['img/brands/logo/aiplus.webp']
+  };
   function chip(id, label, n, on) {
-    return '<button type="button" class="pfc" data-b="' + at(id) + '" aria-pressed="' + on + '">' + tx(label) +
+    var lg = LOGO[id], inner = tx(label);
+    if (lg) inner = '<img class="pflg pflg-' + at(id) + '" src="' + at(/^https?:/.test(lg[0]) ? lg[0] : BASE + lg[0]) + '" alt="' + at(label) + '" loading="lazy" decoding="async">' +
+      (lg[1] ? '<span>' + tx(lg[1]) + '</span>' : '');
+    return '<button type="button" class="pfc' + (lg ? ' lg' : '') + '" data-b="' + at(id) + '" aria-pressed="' + on + '" title="' + at(label) + '">' + inner +
       (n ? '<small>' + num(n) + '</small>' : '') + '</button>';
   }
   function drawChips() {
