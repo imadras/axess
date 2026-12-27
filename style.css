@@ -615,3 +615,13 @@ a.chip:hover{border-color:var(--accent)}
 .pflg-apple{height:20px}
 .pflg-poco,.pflg-aiplus,.pflg-itel,.pflg-lava,.pflg-xiaomi{height:22px}
 .pflg-samsung,.pflg-motorola,.pflg-infinix{height:15px}
+
+/* brand buttons: all brands shown at once, wrapped, no side scrolling */
+.pfchips{flex-wrap:wrap;overflow:visible;padding:2px 0 12px}
+@media (max-width:620px){
+ .pfchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .pfc{justify-content:center;padding:6px 8px;min-width:0;white-space:normal;text-align:center;font-size:13.5px;line-height:1.15}
+ .pfc.lg{padding:6px 8px;gap:6px}
+ .pflg{max-width:64px}
+ .pfc small{font-size:11px}
+}
