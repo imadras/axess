@@ -191,15 +191,20 @@ def head(title, desc, path, search, extra=''):
 '''
 
 
+XM_URL = 'https://www.xmobiles.in/'
+
+
 def header(active):
     links = ''
     for href, en, ta in NAV:
         cur = ' aria-current="page"' if href == active else ''
         links += f'<a href="{href}"{cur}>{T(en, ta)}</a>'
+    links += f'<a class="navxm" href="{XM_URL}" target="_blank" rel="noopener">{T("Buy phones at XMOBILES ↗", "போன் வாங்க: XMOBILES ↗")}</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 {offer_bar()}<header class="top"><div class="wrap bar">
 <a class="brand" href="index.html" aria-label="AXESS home"><img src="logo-mark.png" alt="" width="44" height="44"><span><span class="w">axess</span><small class="tag">{T(TAG_EN, TAG_TA)}</small><small class="city">{T('Perambalur', 'பெரம்பலூர்')}</small></span></a>
 <nav id="nav" class="nav" aria-label="Main">{links}</nav>
+<a class="xmb" href="{XM_URL}" target="_blank" rel="noopener" title="XMOBILES, our phone shop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5 H13.5"/></svg><span>{T('Buy phones?', 'போன் வேண்டுமா?', cls='xq')}{T('at XMOBILES ↗', 'XMOBILES-இல் ↗', cls='xs')}</span></a>
 <a class="btn fill sm call" href="tel:{TEL}">{CALLI}{T('Call', 'அழைக்க')}</a>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button></div>
 <button type="button" class="theme" id="themeBtn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3 V5 M12 19 V21 M3 12 H5 M19 12 H21 M5.6 5.6 L7 7 M17 17 L18.4 18.4 M5.6 18.4 L7 17 M17 7 L18.4 5.6"/></svg></button>
