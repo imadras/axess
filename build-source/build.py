@@ -1,8 +1,8 @@
 import html, urllib.parse, json, os, hashlib
 
-# version tag for style.css, app.js and models.js, so browsers fetch fresh copies after each change
+# version tag for style.css, app.js, phones.js and finder.js, so browsers fetch fresh copies after each change
 _SRC = os.path.dirname(os.path.abspath(__file__))
-ASSET_V = hashlib.sha1(b''.join(open(os.path.join(_SRC, f), 'rb').read() for f in ('../style.css', '../app.js', 'models_part.py'))).hexdigest()[:8]
+ASSET_V = hashlib.sha1(b''.join(open(os.path.join(_SRC, f), 'rb').read() for f in ('../style.css', '../app.js', '../phones.js', '../finder.js', 'models_part.py'))).hexdigest()[:8]
 
 OUT = '/home/claude/site'
 WA = '918098844448'
@@ -323,7 +323,7 @@ def home_hero():
 
 
 def finder_strip():
-    chips = ''.join(f'<a href="models.html#{slug(b)}">{b}</a>' for b, _ in BRANDS[:8])
+    chips = ''.join(f'<a href="models.html#brand-{slug(b)}">{b}</a>' for b, _ in BRANDS[:8])
     return f'''<section class="finder" aria-label="Find by phone model"><div class="wrap"><div><h2>{T('Find accessories for your phone', 'உங்கள் போனுக்கான ஆக்சசரீஸ்')}</h2><p>{T('Pick your brand and model. See what fits.', 'பிராண்ட், மாடலைத் தேர்ந்தெடுங்கள். எது பொருந்தும் என்று பாருங்கள்.')}</p></div><div class="bchips">{chips}<a class="btn fill sm" href="models.html">{T('All brands and search', 'அனைத்து பிராண்டுகள், தேடல்')}</a></div></div></section>
 '''
 
@@ -397,7 +397,7 @@ def build_index():
     body = head('AXESS Perambalur | Mobile Accessories, ZenX & Phone Repair',
                 'Mobile accessories, the ZenX range, tempered glass, cases, chargers and phone repair at the New Bus Stand, Perambalur. Check price and stock on WhatsApp. Local delivery and phone pickup for service.',
                 'index.html',
-                'Home page of a mobile accessories and phone repair shop. A slideshow at the top, the shop own ZenX accessory range, category tiles, a catalogue you can search and filter, repair services, questions and answers, visit details and social links. Black and copper design with an English and Tamil switch. A local shop brochure or lead generation site where every button opens WhatsApp or a call.',
+                'Home page of a mobile accessories and phone repair shop. A slideshow at the top, then a phone finder: search or filter about 1,400 phones with photos, pick yours and see every accessory that fits it, with WhatsApp buttons. Below that the shop own ZenX accessory range, category tiles, a catalogue you can search and filter, repair services, questions and answers, visit details and social links. Black and copper design with an English and Tamil switch. A local shop brochure or lead generation site where every button opens WhatsApp or a call.',
                 jsonld_home())
     body += header('index.html') + home_hero() + finder_block() + offers_strip() + slider()
     body += f'''<div class="trust"><ul class="wrap"><li>{T('Own ZenX range', 'எங்கள் சொந்த ZenX தொகுப்பு')}</li><li>{T('Local delivery', 'உள்ளூர் டெலிவரி')}</li><li>{T('Phone pickup for repairs', 'சர்வீஸுக்கு போன் பிக்அப்')}</li><li>{T('UPI QR on WhatsApp', 'வாட்ஸ்அப்பில் UPI QR')}</li><li>{T('Open 7 days', 'வாரம் 7 நாட்களும் திறந்திருக்கும்')}</li></ul></div>
@@ -467,7 +467,7 @@ def build_index():
 <a class="stile" href="{YT}" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5 L15 12 L10 14.5 Z"/></svg></span><span><b>YouTube</b><small>@axessmobiles</small></span></a>
 </div></div></section>
 '''
-    body += f'<script src="models.js?v={ASSET_V}"></script>\n'
+    body += finder_scripts()
     body += footer(True)
     write('index.html', body)
 

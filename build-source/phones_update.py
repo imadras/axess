@@ -1,0 +1,117 @@
+"""Refresh the phone list in phones.js from the Tamil Mobiles phone library.
+
+Run from the AXESS site folder:
+    python3 build-source/phones_update.py /path/to/tamilmobiles-website
+
+What it does:
+  1. reads every phone in the Tamil Mobiles library (node build-source/phones_dump.mjs),
+  2. keeps Android phones from 2019 and iPhones from 2017 (iPhone 8 / X) onwards,
+  3. makes a small photo for each one in img/phones/ (from the Tamil Mobiles site's own pictures),
+  4. rewrites only the block between /*PHONES*/ and /*END PHONES*/ in phones.js.
+Everything else in phones.js (accessories, stock, phones you added by hand) stays as you wrote it.
+A photo you put yourself in img/phones/own/<id>.webp wins over the Tamil Mobiles one.
+"""
+import json, os, re, subprocess, sys
+from PIL import Image
+
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TM = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(SITE, '..', 'tamilmobiles-website'))
+FROM_YEAR, FROM_YEAR_IPHONE = 2019, 2017
+THUMB = 280
+
+dump = json.loads(subprocess.check_output(['node', os.path.join(SITE, 'build-source', 'phones_dump.mjs'), TM]))
+
+BRAND = {'samsung': 'samsung', 'vivo': 'vivo', 'realme': 'realme', 'oppo': 'oppo', 'oneplus': 'oneplus', 'poco': 'poco',
+         'motorola': 'motorola', 'iqoo': 'iqoo', 'infinix': 'infinix', 'lava': 'lava', 'nothing': 'nothing', 'google': 'google',
+         'tecno': 'tecno', 'hmd': 'hmd', 'itel': 'itel', 'aiplus': 'aiplus', 'apple': 'apple'}
+
+
+def brand_of(x):
+    if x['key'] == 'xiaomi':
+        return 'redmi' if x['name'].lower().startswith('redmi') else 'xiaomi'
+    return BRAND[x['key']]
+
+
+def port_of(x):
+    p = x['port'].lower()
+    if 'lightning' in p: return 'L'
+    if 'micro' in p: return 'M'
+    if 'usb-c' in p or 'type-c' in p: return 'C'
+    if x['key'] == 'apple': return 'C' if re.search(r'iPhone (1[5-9]|Air|Duo|17e)', x['name']) else 'L'
+    return 'C' if x['year'] >= 2021 else '?'
+
+
+def watts_of(x):
+    m = re.search(r'(\d+(?:\.\d+)?)\s*W\b', x['bat'])
+    return float(m.group(1)) if m else 0
+
+
+def flags_of(x):
+    f = ''
+    if x['jack'].startswith('உண்டு'): f += 'j'
+    rom = x['rom']
+    if 'microSD' in rom and not re.search(r'microSD\s*இல்லை', rom): f += 's'
+    wl = x['wl']
+    if 'MagSa' in wl: f += 'qm'
+    elif wl.startswith('உண்டு') or re.match(r'^\d+W', wl): f += 'q'
+    n = x['name']
+    if not wl and x['key'] == 'apple' and re.search(r'iPhone (1[2-9]|Air|Duo)', n) and '16e' not in n: f += 'qm'
+    if re.search(r'Fold', n) or re.search(r'OnePlus Open|iPhone Duo', n): f += 'F'
+    elif re.search(r'Flip|Razr', n, re.I): f += 'V'
+    if x['sold']: f += 'n'
+    return f
+
+
+def thumb(src, dst):
+    if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+        return
+    im = Image.open(src).convert('RGBA')
+    im.thumbnail((THUMB, THUMB), Image.LANCZOS)
+    im.save(dst, 'WEBP', quality=72, method=6)
+
+
+os.makedirs(os.path.join(SITE, 'img', 'phones'), exist_ok=True)
+rows, seen = [], set()
+for x in dump:
+    if x['year'] < (FROM_YEAR_IPHONE if x['key'] == 'apple' else FROM_YEAR):
+        continue
+    pid = x['id']
+    if pid in seen: continue
+    seen.add(pid)
+    img = ''  # '' = img/phones/<id>.webp
+    own = os.path.join(SITE, 'img', 'phones', 'own', pid + '.webp')
+    dst = os.path.join(SITE, 'img', 'phones', pid + '.webp')
+    src = None
+    cands = []
+    if x['img'] and x['img'].startswith('/img/'):
+        base = x['img'].split('|')[0]
+        base = re.sub(r'\.webp$', '', base)
+        cands += [TM + '/site' + base + '-s.webp', TM + '/site' + base + '.webp']
+    if x['fullImg']:
+        cands.append(TM + '/site' + x['fullImg'])
+    for c in cands:
+        if os.path.exists(c): src = c; break
+    if os.path.exists(own):
+        img = 'own'
+    elif src:
+        thumb(src, dst)
+    elif x['remote']:
+        img = x['remote']
+    else:
+        img = '-'
+    row = [brand_of(x), x['name'], x['year'], pid, port_of(x), watts_of(x), flags_of(x)]
+    if img or x['credit']: row.append(img)
+    if x['credit']: row.append(x['credit'])
+    rows.append(row)
+
+order = {b: i for i, b in enumerate(['apple', 'samsung', 'vivo', 'iqoo', 'oppo', 'realme', 'redmi', 'xiaomi', 'poco', 'oneplus',
+                                       'motorola', 'nothing', 'google', 'infinix', 'tecno', 'lava', 'itel', 'hmd', 'aiplus'])}
+rows.sort(key=lambda r: (order[r[0]], -r[2]))
+for r in rows:
+    if isinstance(r[5], float) and r[5].is_integer(): r[5] = int(r[5])
+block = '/*PHONES*/\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n/*END PHONES*/'
+path = os.path.join(SITE, 'phones.js')
+js = open(path, encoding='utf-8').read()
+js = re.sub(r'/\*PHONES\*/.*?/\*END PHONES\*/', lambda m: block, js, flags=re.S)
+open(path, 'w', encoding='utf-8').write(js)
+print(len(rows), 'phones;', sum(1 for r in rows if len(r) > 7 and r[7].startswith('http')), 'photos load from the brand site')

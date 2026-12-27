@@ -446,7 +446,7 @@ def hero2():
                 f'<div class="wrap hgrid"><div class="hcopy">{copy}</div><div class="hart">{art}</div></div></div>')
     s1 = f'''<h1>{T('Find the right ', 'உங்கள் போனுக்கு பொருந்தும் ')}<em>{T('accessories', 'ஆக்சசரீஸைக்')}</em>{T(' for your phone.', ' கண்டுபிடியுங்கள்.')}</h1>
 <p>{T('Covers, screen protectors, chargers, cables, audio and more, at AXESS Perambalur. Pick your phone, we show what fits, then you check price and stock on WhatsApp.', 'கவர், ஸ்கிரீன் ப்ரொடெக்டர், சார்ஜர், கேபிள், ஆடியோ மற்றும் பல, AXESS பெரம்பலூரில். உங்கள் போனைத் தேர்ந்தெடுங்கள், பொருந்துவதைக் காட்டுவோம், பிறகு விலை, ஸ்டாக்கை வாட்ஸ்அப்பில் பாருங்கள்.')}</p>
-<a class="btn fill big" href="catalogue.html">{T('Shop accessories', 'ஆக்சசரீஸ் பார்க்க')} <span aria-hidden="true">&rarr;</span></a>'''
+<div class="cta"><a class="btn fill big" href="#find">{T('Pick your phone', 'உங்கள் போனைத் தேர்ந்தெடுங்கள்')} <span aria-hidden="true">&darr;</span></a><a class="btn" href="catalogue.html">{T('Full catalogue', 'முழு கேட்டலாக்')}</a></div>'''
     s2 = f'''<p class="eyebrow">{T("This week's offers", 'இந்த வார ஆஃபர்கள்')}</p>
 <h2 class="h1">{T('Save on combos, ', 'காம்போ, ஸ்கின், சார்ஜரில் ')}<em>{T('skins and chargers.', 'சேமியுங்கள்.')}</em></h2>
 <p>{T('Pick a deal and tap WhatsApp. We confirm the price and stock for your phone.', 'ஒரு ஆஃபரைத் தேர்ந்தெடுத்து வாட்ஸ்அப்பை அழுத்துங்கள். உங்கள் போனுக்கான விலை, ஸ்டாக்கை உறுதி செய்வோம்.')}</p>
