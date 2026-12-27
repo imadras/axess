@@ -181,7 +181,7 @@
     var X = D.XMOBILES; if (!X) return '';
     var pg = X.pages && X.pages[p.id], href;
     if (pg) href = X.site + pg;
-    else if (p.soon || p.y >= X.fromYear) href = 'https://wa.me/' + X.wa + '?text=' + encodeURIComponent('Hi XMOBILES, I want to buy the ' + p.label + '. Is it available? Please share the price.');
+    else if (p.soon || /n/.test(p.f)) href = 'https://wa.me/' + X.wa + '?text=' + encodeURIComponent('Hi XMOBILES, I want to buy the ' + p.label + '. Is it available? Please share the price.');
     else return '';
     return '<a class="pfbuy" href="' + at(href) + '" target="_blank" rel="noopener">' + (TA ? 'இந்த போன் வேண்டுமா? XMOBILES-இல் வாங்கலாம்' : 'Want this phone? Buy it at XMOBILES') + ' ↗</a>';
   }

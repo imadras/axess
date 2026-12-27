@@ -7,7 +7,9 @@ What it does:
   1. reads every phone in the Tamil Mobiles library (node build-source/phones_dump.mjs),
   2. keeps Android phones from 2019 and iPhones from 2017 (iPhone 8 / X) onwards,
   3. makes a small photo for each one in img/phones/ (from the Tamil Mobiles site's own pictures),
-  4. rewrites only the block between /*PHONES*/ and /*END PHONES*/ in phones.js.
+  4. rewrites only the block between /*PHONES*/ and /*END PHONES*/ in phones.js,
+     with flag n on every phone the maker still sells in India (Tamil Mobiles' sale status, checked on the makers' India pages).
+Run it again just before each publish, so discontinued phones lose the "Want this phone?" button.
 Everything else in phones.js (accessories, stock, phones you added by hand) stays as you wrote it.
 A photo you put yourself in img/phones/own/<id>.webp wins over the Tamil Mobiles one.
 """
@@ -114,4 +116,15 @@ path = os.path.join(SITE, 'phones.js')
 js = open(path, encoding='utf-8').read()
 js = re.sub(r'/\*PHONES\*/.*?/\*END PHONES\*/', lambda m: block, js, flags=re.S)
 open(path, 'w', encoding='utf-8').write(js)
+onsale = sum(1 for r in rows if 'n' in r[6])
+print(onsale, 'still on sale in India,', len(rows) - onsale, 'stopped (no "Want this phone?" button)')
+xm = re.search(r'pages:\s*\{(.*?)\}', js, re.S)
+if xm:
+    ids = re.findall(r'"([a-z0-9-]+)":', xm.group(1))
+    byid = {r[3]: r for r in rows}
+    for i in ids:
+        if i in byid and 'n' not in byid[i][6]:
+            print('  note: XMOBILES lists', byid[i][1], 'but the maker no longer sells it new; its button still shows because XMOBILES has a page for it')
+        if i not in byid:
+            print('  note: XMOBILES page for', i, 'matches no phone in the list')
 print(len(rows), 'phones;', sum(1 for r in rows if len(r) > 7 and r[7].startswith('http')), 'photos load from the brand site')
