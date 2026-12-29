@@ -397,10 +397,10 @@ def build_oem():
                'Chargers, cables and earphones made by your phone brand. Pick your brand and ask for stock.',
                'உங்கள் போன் பிராண்ட் தயாரித்த சார்ஜர், கேபிள், இயர்போன். பிராண்டைத் தேர்ந்தெடுத்து ஸ்டாக் கேளுங்கள்.')
     b += f'''<section class="sec"><div class="wrap"><h2 class="t" id="obH">{T('Choose your brand', 'உங்கள் பிராண்டைத் தேர்ந்தெடுங்கள்')}</h2>
-<p class="lead">{T('OEM means the accessory comes from the phone brand itself. Every OEM accessory comes with the brand warranty and a tax invoice. Stock changes, so we confirm availability and price on WhatsApp.', 'OEM என்றால் ஆக்சசரீஸ் போன் பிராண்டே தயாரித்தது. ஒவ்வொரு OEM ஆக்சசரீஸும் பிராண்ட் வாரண்டி, வரி விலைப்பட்டியலுடன் வரும். ஸ்டாக் மாறும், எனவே இருப்பு, விலையை வாட்ஸ்அப்பில் உறுதி செய்வோம்.')}</p>
+<p class="lead">{T('OEM means the accessory comes from the phone brand itself. Every OEM accessory comes with a tax invoice, and warranty as per brand terms. Stock changes, so we confirm availability and price on WhatsApp.', 'OEM என்றால் ஆக்சசரீஸ் போன் பிராண்டே தயாரித்தது. ஒவ்வொரு OEM ஆக்சசரீஸும் வரி விலைப்பட்டியலுடன் வரும்; வாரண்டி பிராண்டின் விதிகளின்படி. ஸ்டாக் மாறும், எனவே இருப்பு, விலையை வாட்ஸ்அப்பில் உறுதி செய்வோம்.')}</p>
 
 <div class="bgrid" style="margin-top:22px">{cards}</div>
-<div class="panel" style="margin-top:34px"><h3>{T('Warranty on OEM accessories', 'OEM ஆக்சசரீஸ் வாரண்டி')}</h3><p>{T('OEM accessories carry the brand warranty, usually 6 to 12 months depending on the brand. Claims are handled at the brand service centre, and we guide you. You get a tax invoice with every OEM purchase.', 'OEM ஆக்சசரீஸ்களுக்கு பிராண்ட் வாரண்டி உண்டு, பொதுவாக பிராண்டைப் பொறுத்து 6 முதல் 12 மாதங்கள். க்ளெய்ம் அந்தந்த பிராண்ட் சர்வீஸ் சென்டரில் செய்யப்படும், நாங்கள் வழிகாட்டுவோம். ஒவ்வொரு OEM வாங்குதலுக்கும் வரி விலைப்பட்டியல் கிடைக்கும்.')} <a href="return-policy.html">{T('Read the return policy', 'திருப்பி அளிக்கும் கொள்கையைப் படிக்க')}</a></p></div>
+<div class="panel" style="margin-top:34px"><h3>{T('Warranty on OEM accessories', 'OEM ஆக்சசரீஸ் வாரண்டி')}</h3><p>{T('OEM accessories have warranty as per brand terms, often 6 to 12 months. Claims are handled at the brand service centre, and we guide you. You get a tax invoice with every OEM purchase.', 'OEM ஆக்சசரீஸ்களுக்கு பிராண்டின் விதிகளின்படி வாரண்டி உண்டு, பெரும்பாலும் 6 முதல் 12 மாதங்கள். க்ளெய்ம் அந்தந்த பிராண்ட் சர்வீஸ் சென்டரில் செய்யப்படும், நாங்கள் வழிகாட்டுவோம். ஒவ்வொரு OEM வாங்குதலுக்கும் வரி விலைப்பட்டியல் கிடைக்கும்.')} <a href="return-policy.html">{T('Read the return policy', 'திருப்பி அளிக்கும் கொள்கையைப் படிக்க')}</a></p></div>
 <div class="panel" style="margin-top:18px"><h3>{T('Looking for a non-OEM option?', 'OEM அல்லாத தேர்வு வேண்டுமா?')}</h3><p>{T('We also have chargers and cables from other makers, and our own ZenX range.', 'பிற தயாரிப்பாளர்களின் சார்ஜர், கேபிள்களும், எங்கள் சொந்த ZenX தொகுப்பும் உண்டு.')}</p>
 <div class="cta"><a class="btn" href="chargers-cables-perambalur.html">{T('Chargers and cables', 'சார்ஜர், கேபிள்')}</a><a class="btn" href="zenx.html">ZenX</a></div></div></div></section>
 '''
@@ -453,8 +453,8 @@ def build_return():
           ('Tempered glass that is not compatible with your model', 'உங்கள் மாடலுக்குப் பொருந்தாத டெம்பர்டு கிளாஸ்')],
          'Please visit the shop with the item and we will check it and sort it out.', 'பொருளுடன் கடைக்கு வாருங்கள், நாங்கள் சரிபார்த்து தீர்வு தருவோம்.'),
         ('whyH', 'OEM accessories', 'OEM ஆக்சசரீஸ்',
-         'OEM accessories are genuine and come with the brand warranty, usually 6 to 12 months depending on the brand. You also get a tax invoice. Warranty claims are made at the respective brand service centre, and we will guide you on how to go about it.',
-         'OEM ஆக்சசரீஸ் ஒரிஜினல், பிராண்ட் வாரண்டியுடன் வரும், பொதுவாக பிராண்டைப் பொறுத்து 6 முதல் 12 மாதங்கள். வரி விலைப்பட்டியலும் கிடைக்கும். வாரண்டி க்ளெய்ம் அந்தந்த பிராண்ட் சர்வீஸ் சென்டரில் செய்யப்படும், எப்படி செய்வது என்று நாங்கள் வழிகாட்டுவோம்.',
+         'OEM accessories are genuine, with warranty as per brand terms, often 6 to 12 months. You also get a tax invoice. Warranty claims are made at the respective brand service centre, and we will guide you on how to go about it.',
+         'OEM ஆக்சசரீஸ் ஒரிஜினல்; வாரண்டி பிராண்டின் விதிகளின்படி, பெரும்பாலும் 6 முதல் 12 மாதங்கள். வரி விலைப்பட்டியலும் கிடைக்கும். வாரண்டி க்ளெய்ம் அந்தந்த பிராண்ட் சர்வீஸ் சென்டரில் செய்யப்படும், எப்படி செய்வது என்று நாங்கள் வழிகாட்டுவோம்.',
          [], '', ''),
         ('obH', 'Orders and shipping', 'ஆர்டர், ஷிப்பிங்',
          'We do not sell online. Orders are confirmed on WhatsApp and collected at the shop or delivered locally, so returns by courier or shipping are not possible. If something is wrong with your item, please bring it to the shop.',
@@ -472,8 +472,8 @@ def build_return():
         note = f'<p>{T(ne, nt)}</p>' if ne else ''
         body += f'<h2 class="t" id="{k}">{T(en, ta)}</h2><p>{T(pe, pt)}</p>{li}{note}'
     b = pg('return-policy.html', 'Return and Warranty Policy | AXESS Perambalur',
-           'AXESS Perambalur return and warranty policy: replacement of genuine faulty accessories, brand warranty on OEM accessories, no returns by shipping, and store warranty on repairs.',
-           'Return policy page explaining replacements for genuine faults, OEM brand warranty, no returns by shipping, and repair warranty terms, with WhatsApp and call buttons. Dark copper design, English and Tamil.',
+           'AXESS Perambalur return and warranty policy: replacement of genuine faulty accessories, warranty on OEM accessories as per brand terms, no returns by shipping, and store warranty on repairs.',
+           'Return policy page explaining replacements for genuine faults, OEM warranty as per brand terms, no returns by shipping, and repair warranty terms, with WhatsApp and call buttons. Dark copper design, English and Tamil.',
            '', jsonld_breadcrumb('return-policy.html', 'Return Policy'))
     b += phero('Return Policy', 'திருப்பி அளிக்கும் கொள்கை', 'Return and warranty policy', 'திருப்பி அளிக்கும் மற்றும் வாரண்டி கொள்கை',
                'We want you to be happy with every purchase. This is how replacements and warranty work at AXESS.',

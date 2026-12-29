@@ -42,7 +42,7 @@ ITEMS[:] = [
     ('chargers', 'cable', 'Lightning cable', 'Lightning கேபிள்', 'For iPhones that use a Lightning port.', 'Lightning போர்ட் உள்ள iPhone-களுக்கு.'),
     ('earphones', 'earbuds', 'Wired earphones, Type-C', 'வயர்டு இயர்போன், Type-C', 'Earphones with a mic for Type-C phones.', 'Type-C போன்களுக்கான மைக் உள்ள இயர்போன்.'),
     ('earphones', 'earbuds', 'Wired earphones, 3.5 mm', 'வயர்டு இயர்போன், 3.5 mm', 'Earphones with a mic for phones with a 3.5 mm jack.', '3.5 mm ஜாக் உள்ள போன்களுக்கான மைக் உள்ள இயர்போன்.'),
-    ('earphones', 'earbuds', 'OEM earphones', 'OEM இயர்போன்', 'Original earphones from your phone brand, with brand warranty.', 'உங்கள் போன் பிராண்டின் ஒரிஜினல் இயர்போன், பிராண்ட் வாரண்டியுடன்.'),
+    ('earphones', 'earbuds', 'OEM earphones', 'OEM இயர்போன்', 'Original earphones from your phone brand. Warranty as per brand terms.', 'உங்கள் போன் பிராண்டின் ஒரிஜினல் இயர்போன். பிராண்டின் விதிகளின்படி வாரண்டி.'),
     ('wireless', 'headset', 'Bluetooth neckband', 'புளூடூத் நெக்பேண்ட்', 'Wireless earphones that rest around your neck.', 'கழுத்தில் தங்கும் வயர்லெஸ் இயர்போன்.'),
     ('wireless', 'earbuds', 'True wireless earbuds', 'ட்ரூ வயர்லெஸ் இயர்பட்ஸ்', 'Compact earbuds with a charging case.', 'சார்ஜிங் கேஸுடன் சிறிய இயர்பட்ஸ்.'),
     ('wireless', 'headset', 'Over-ear wireless headphones', 'ஓவர்-இயர் வயர்லெஸ் ஹெட்போன்', 'Comfortable headphones for long listening.', 'நீண்ட நேரம் கேட்க வசதியான ஹெட்போன்.'),
@@ -176,10 +176,10 @@ GUIDES = [
             ('Match the port', 'போர்ட்டைப் பொருத்துங்கள்', 'Most new phones use USB-C. iPhone 14 and older use Lightning, and iPhone 15 and newer use USB-C. Choose your model on our home page to see its port.', 'பெரும்பாலான புதிய போன்கள் USB-C பயன்படுத்தும். iPhone 14 மற்றும் பழையவை Lightning, iPhone 15 மற்றும் புதியவை USB-C. உங்கள் போனின் போர்ட்டைப் பார்க்க முகப்புப் பக்கத்தில் மாடலைத் தேர்ந்தெடுங்கள்.'),
             ('Do not ignore the cable', 'கேபிளை புறக்கணிக்காதீர்கள்', 'A worn or very thin cable slows charging and wears out sooner. For a USB-C charger you generally need a C to C cable for fast charging.', 'தேய்ந்த அல்லது மிகவும் மெல்லிய கேபிள் சார்ஜிங்கை மெதுவாக்கும், சீக்கிரம் பழுதாகும். USB-C சார்ஜரில் வேகமாக சார்ஜ் செய்ய பொதுவாக C to C கேபிள் வேண்டும்.'),
             ('Use a 100W charger for laptops', 'லேப்டாப்புக்கு 100W சார்ஜர்', 'A 100W USB-C charger can charge phones, tablets and many laptops. Check your laptop wattage before you buy.', '100W USB-C சார்ஜர் போன், டேப்லெட், பல லேப்டாப்புகளை சார்ஜ் செய்யும். வாங்கும் முன் உங்கள் லேப்டாப்பின் வாட்டேஜைப் பாருங்கள்.'),
-            ('OEM or another maker', 'OEM அல்லது வேறு தயாரிப்பாளர்', 'OEM chargers come from your phone brand with the brand warranty, usually 6 to 12 months, and a tax invoice. Other makers cost less.', 'OEM சார்ஜர்கள் உங்கள் போன் பிராண்டிடமிருந்து வரும், பிராண்ட் வாரண்டி (பொதுவாக 6 முதல் 12 மாதங்கள்), வரி விலைப்பட்டியலுடன். பிற தயாரிப்பாளர்களின் சார்ஜர்கள் விலை குறைவு.'),
+            ('OEM or another maker', 'OEM அல்லது வேறு தயாரிப்பாளர்', 'OEM chargers come from your phone brand, with a tax invoice. Warranty is as per brand terms, often 6 to 12 months. Other makers cost less.', 'OEM சார்ஜர்கள் உங்கள் போன் பிராண்டிடமிருந்து வரும், வரி விலைப்பட்டியலுடன். வாரண்டி பிராண்டின் விதிகளின்படி, பெரும்பாலும் 6 முதல் 12 மாதங்கள். பிற தயாரிப்பாளர்களின் சார்ஜர்கள் விலை குறைவு.'),
         ],
         'faq': [('Can a higher-watt charger harm my phone?', 'அதிக வாட் சார்ஜர் என் போனுக்கு தீங்கு செய்யுமா?', 'A good quality charger gives the phone only the power it asks for. Use a trusted charger and cable.', 'தரமான சார்ஜர் போன் கேட்கும் மின்சாரத்தை மட்டுமே கொடுக்கும். நம்பகமான சார்ஜர், கேபிளைப் பயன்படுத்துங்கள்.'),
-                ('What if my charger or cable stops working?', 'சார்ஜர் அல்லது கேபிள் வேலை செய்யாமல் போனால்?', 'If it stops working within a few days, bring it to the shop. We replace genuine cases. OEM items carry the brand warranty.', 'சில நாட்களுக்குள் வேலை செய்யாவிட்டால் கடைக்குக் கொண்டு வாருங்கள். உண்மையான குறைபாடுகளை மாற்றுவோம். OEM பொருட்களுக்கு பிராண்ட் வாரண்டி உண்டு.')],
+                ('What if my charger or cable stops working?', 'சார்ஜர் அல்லது கேபிள் வேலை செய்யாமல் போனால்?', 'If it stops working within a few days, bring it to the shop. We replace genuine cases. OEM items have warranty as per brand terms.', 'சில நாட்களுக்குள் வேலை செய்யாவிட்டால் கடைக்குக் கொண்டு வாருங்கள். உண்மையான குறைபாடுகளை மாற்றுவோம். OEM பொருட்களுக்கு பிராண்டின் விதிகளின்படி வாரண்டி உண்டு.')],
         'related': ['chargers-cables-perambalur.html', 'oem-accessories.html', 'catalogue.html#chargers'],
     },
     {
@@ -213,7 +213,7 @@ GUIDES = [
             ('Check fit, battery and mic', 'பொருத்தம், பேட்டரி, மைக்கைப் பாருங்கள்', 'Choose a comfortable fit, enough battery for your day and a clear mic for calls. Come to the shop to try.', 'வசதியான பொருத்தம், நாளுக்கு போதுமான பேட்டரி, அழைப்புகளுக்கு தெளிவான மைக்கைத் தேர்ந்தெடுங்கள். கடைக்கு வந்து முயற்சித்துப் பாருங்கள்.'),
         ],
         'faq': [('Which is best for calls?', 'அழைப்புகளுக்கு எது சிறந்தது?', 'Look for a clear mic. Neckbands and over-ear headphones often suit long calls. Ask us to show a few.', 'தெளிவான மைக்கைத் தேடுங்கள். நெக்பேண்டுகள், ஓவர்-இயர் ஹெட்போன்கள் நீண்ட அழைப்புகளுக்கு பொருந்தும். சிலவற்றைக் காட்டச் சொல்லுங்கள்.'),
-                ('Do you have OEM earphones?', 'OEM இயர்போன் உள்ளதா?', 'Yes, ask for your phone brand on the OEM accessories page. They come with the brand warranty and a tax invoice.', 'ஆம், OEM ஆக்சசரீஸ் பக்கத்தில் உங்கள் போன் பிராண்டைக் கேளுங்கள். பிராண்ட் வாரண்டி, வரி விலைப்பட்டியலுடன் வரும்.')],
+                ('Do you have OEM earphones?', 'OEM இயர்போன் உள்ளதா?', 'Yes, ask for your phone brand on the OEM accessories page. They come with a tax invoice, and warranty as per brand terms.', 'ஆம், OEM ஆக்சசரீஸ் பக்கத்தில் உங்கள் போன் பிராண்டைக் கேளுங்கள். வரி விலைப்பட்டியலுடன் வரும்; வாரண்டி பிராண்டின் விதிகளின்படி.')],
         'related': ['oem-accessories.html', 'catalogue.html#earphones', 'catalogue.html#wireless'],
     },
     {
@@ -430,7 +430,7 @@ def _ti(path):
 def trust_bar():
     items = [
         (_ti('<rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'), ('Local delivery', 'உள்ளூர் டெலிவரி'), ('in Perambalur', 'பெரம்பலூரில்')),
-        (_ti('<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'), ('Original OEM options', 'ஒரிஜினல் OEM தேர்வுகள்'), ('with brand warranty', 'பிராண்ட் வாரண்டியுடன்')),
+        (_ti('<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'), ('Original OEM options', 'ஒரிஜினல் OEM தேர்வுகள்'), ('warranty as per brand terms', 'பிராண்ட் விதிப்படி வாரண்டி')),
         (_ti('<path d="M5 18V12a7 7 0 0 1 14 0v6"/><rect x="3" y="12" width="4" height="7" rx="1.5"/><rect x="17" y="12" width="4" height="7" rx="1.5"/>'), ('Local support', 'உள்ளூர் சப்போர்ட்'), ('in Perambalur', 'பெரம்பலூரில்')),
         (_ti('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'), ('Phone pickup', 'போன் பிக்அப்'), ('for repair and service', 'ரிப்பேர், சர்வீஸுக்கு')),
     ]

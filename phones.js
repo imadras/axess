@@ -53,7 +53,7 @@ ACC: [
   {id: "case-crystal", g: "case", i: "crystal", fit: "!fold", n: ["Crystal clear hard case", "கிரிஸ்டல் கிளியர் ஹார்டு கேஸ்"],
    d: ["Hard clear back that stays clear longer.", "நீண்ட நாள் தெளிவாக இருக்கும் ஹார்டு கேஸ்."]},
   {id: "case-smoke", g: "case", i: "smoke", fit: "", n: ["Smoke case", "ஸ்மோக் கேஸ்"], d: ["Dark see-through finish.", "அடர் நிறத்தில் உள்ளே தெரியும் கேஸ்."]},
-  {id: "case-magsafe", g: "case", i: "magsafe", fit: "m", n: ["MagSafe clear case", "MagSafe கிளியர் கேஸ்"], d: ["Magnets inside, works with MagSafe chargers.", "உள்ளே காந்தம்; MagSafe சார்ஜருடன் வேலை செய்யும்."]},
+  {id: "case-magsafe", g: "case", i: "magsafe", fit: "m", n: ["Magnetic clear case", "மேக்னெடிக் கிளியர் கேஸ்"], d: ["Magnets inside. Snaps onto magnetic chargers and car mounts.", "உள்ளே காந்தம். காந்த சார்ஜர், கார் ஹோல்டரில் ஒட்டிக்கொள்ளும்."]},
   {id: "case-flip", g: "case", i: "flip", fit: "!fold", n: ["Flip case", "ஃபிளிப் கேஸ்"], d: ["Covers the screen too, with card slots.", "திரையையும் மூடும்; கார்டு வைக்க இடம் உண்டு."]},
   {id: "case-fancy", g: "case", i: "fancy", fit: "", n: ["Fancy and printed cases", "ஃபேன்சி, பிரிண்டட் கேஸ்கள்"], d: ["Colours, prints and designs. Ask for photos.", "கலர், பிரிண்ட், டிசைன்கள். போட்டோ கேளுங்கள்."]},
 
@@ -63,7 +63,7 @@ ACC: [
   {id: "cable", g: "power", i: "cable", fit: "", n: ["{CABLE} cable", "{CABLE} கேபிள்"], d: ["Charging and data cable, 1m and 2m.", "சார்ஜிங், டேட்டா கேபிள், 1m மற்றும் 2m."]},
   {id: "car-charger", g: "power", i: "carcharger", fit: "", n: ["Car charger", "கார் சார்ஜர்"], d: ["Fast car charger with a {PORT} cable.", "{PORT} கேபிளுடன் கார் ஃபாஸ்ட் சார்ஜர்."]},
   {id: "powerbank", g: "power", i: "powerbank", fit: "", n: ["Power bank", "பவர் பேங்க்"], d: ["10,000 and 20,000 mAh, fast charging.", "10,000, 20,000 mAh, ஃபாஸ்ட் சார்ஜிங்."]},
-  {id: "magsafe-charger", g: "power", i: "wireless", fit: "m", n: ["MagSafe charger and power bank", "MagSafe சார்ஜர், பவர் பேங்க்"], d: ["Snaps onto the back and charges.", "பின்பக்கம் ஒட்டிக்கொண்டு சார்ஜ் ஆகும்."]},
+  {id: "magsafe-charger", g: "power", i: "wireless", fit: "m", n: ["Magnetic wireless charger and power bank", "மேக்னெடிக் வயர்லெஸ் சார்ஜர், பவர் பேங்க்"], d: ["Snaps onto the back and charges.", "பின்பக்கம் ஒட்டிக்கொண்டு சார்ஜ் ஆகும்."]},
   {id: "wireless", g: "power", i: "wireless", fit: "q !m", n: ["Wireless charger", "வயர்லெஸ் சார்ஜர்"], d: ["Your phone supports wireless charging.", "உங்கள் போன் வயர்லெஸ் சார்ஜிங் ஏற்கும்."]},
 
   {id: "ear-port", g: "audio", i: "earphone", fit: "C|L", n: ["{PORT} earphones", "{PORT} இயர்போன்"], d: ["Wired earphones that plug into the charging port.", "சார்ஜிங் போர்ட்டில் போடும் வயர் இயர்போன்."]},

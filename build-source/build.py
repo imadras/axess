@@ -231,7 +231,7 @@ def footer(forms=False):
 <li><a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{YT}" target="_blank" rel="noopener">YouTube</a></li>
 <li><a href="{MAPS}" target="_blank" rel="noopener">{T('Directions on Google Maps', 'Google Maps-இல் வழி')}</a></li>
 <li>{T('Open daily, 9:30 AM to 9:30 PM', 'தினமும் காலை 9:30 முதல் இரவு 9:30 வரை')}</li></ul></div>
-{seo_links()}<div class="base"><span>&copy; 2026 AXESS. {T('All rights reserved.', 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.')}</span><span>{T('Also from AXESS: ', 'AXESS-இன் மற்றொரு பிராண்ட்: ')}<a href="https://www.xmobiles.in/" target="_blank" rel="noopener">XMOBILES</a> · Perambalur, Tamil Nadu</span></div>
+{seo_links()}<div class="base"><span>&copy; 2026 AXESS. {T('All rights reserved.', 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.')} {T('AXESS is an independent shop, not connected to any phone maker. Brand and phone names belong to their owners.', 'AXESS ஒரு தனி கடை; எந்த போன் நிறுவனத்துடனும் தொடர்பு இல்லை. பிராண்ட், போன் பெயர்கள் அவற்றின் உரிமையாளர்களுக்குச் சொந்தம்.')}</span><span>{T('Also from AXESS: ', 'AXESS-இன் மற்றொரு பிராண்ட்: ')}<a href="https://www.xmobiles.in/" target="_blank" rel="noopener">XMOBILES</a> · Perambalur, Tamil Nadu</span></div>
 </div></footer>
 <button type="button" class="totop" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14 L12 8 L18 14"/></svg></button>
 <a class="fab" href="{wa('Hi AXESS, I have a question about an item.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WAI}</a>
